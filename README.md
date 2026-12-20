@@ -1,12 +1,16 @@
-# 求职流水线
+# 求职招聘助手
 
-> 面向求职者的半自动投递流水线原型：**岗位采集 → JD 拆解 → 能力判定 → 话术 → 发送 → 跟进 → 复盘**，关键节点保留人工确认。
+> 同一套人工闸门方法，两端原型放在同一个仓库：
 >
-> 两条线：`prototype/` 是流程原型（**v28.1**，十四视图，**255 条冒烟断言**）；`prompts/` 是同一批真实数据上的 **JD 要求项分类 Prompt 迭代**（3281 条要求项、340 条人工金标、12 个模型对比）。
+> - **求职端** `prototype/`：求职助手 **v28.1**，十四视图，**255 条冒烟断言**；帮求职者判断「这个岗要不要投」。
+> - **招聘端** `recruit-assistant/`：招聘助手 **v0.7**，十三视图，**107 条冒烟断言**；帮招聘执行者判断「这个人要不要见」，硬门槛可改、沟通池多选搜集、漏斗含阶段转化。
 >
-> 需求侧已收口：PRD 到 **FR-73**，无悬空待拍板。开发开工前先读 **[`docs/开发交接包.md`](docs/开发交接包.md)**——里面有七张待补任务单、129 个接口的分类处理、五处「照抄必错」的差异。
+> 求职端仍是面向求职者的半自动投递助手原型：**岗位采集 → JD 拆解 → 能力判定 → 话术 → 发送 → 跟进 → 复盘**，关键节点保留人工确认。`prompts/` 是同一批真实数据上的 **JD 要求项分类 Prompt 迭代**（3281 条要求项、340 条人工金标、12 个模型对比）。需求侧 PRD 到 **FR-73**，开发开工前先读 **[`docs/开发交接包.md`](docs/开发交接包.md)**。
 
-**在线体验（不用下载）**：https://seedsun1106.github.io/job-search-pipeline/
+**在线体验（双入口，不用下载）**：https://seedsun1106.github.io/job-search-assistant/
+
+- 求职助手：https://seedsun1106.github.io/job-search-assistant/prototype/%E6%8A%95%E9%80%92%E6%B5%81%E6%B0%B4%E7%BA%BF.html
+- 招聘助手：https://seedsun1106.github.io/job-search-assistant/recruit-assistant/
 
 ![原型截图](assets/原型截图.png)
 
@@ -107,7 +111,7 @@ flowchart LR
 
 ## 快速体验
 
-**在线打开**：https://seedsun1106.github.io/job-search-pipeline/ （GitHub Pages，直接进原型）
+**在线打开**：https://seedsun1106.github.io/job-search-assistant/ （GitHub Pages 双入口；求职助手原型直达：https://seedsun1106.github.io/job-search-assistant/prototype/%E6%8A%95%E9%80%92%E6%B5%81%E6%B0%B4%E7%BA%BF.html ）
 
 也可以下载单文件版，**双击即可打开**，无需后端与安装：
 
@@ -132,6 +136,14 @@ prototype/
   proto_data.js       演示数据（428 岗 / 4219 条要求，已脱敏）
   投递流水线.html      打包后的单文件，可直接双击
   _smoke.js           255 条冒烟断言
+recruit-assistant/    招聘端：招聘助手可点击原型 v0.7
+  index.html          目录入口，自动跳转到招聘助手原型
+  招聘助手-可点击原型.html  单文件原型，可直接双击
+  README.md           招聘助手说明、三道闸门与演示边界
+  招聘助手-需求原型设计-v0.1.md / 字段清单与状态流转-v0.2.md
+  招聘助手-迭代说明-v0.3.md ~ v0.7.md
+  smoke.mjs / smoke.out     107 条冒烟断言与最近结果
+  rec-*.png           招聘助手关键页面截图
 prompts/              JD 要求项分类 Prompt 迭代
   README.md            数据来源、13 类体系、金标设计、选型结论、迭代方法
   prompt-v2.2.md       当前 Prompt 全文
