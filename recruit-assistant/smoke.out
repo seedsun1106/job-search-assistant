@@ -1,0 +1,111 @@
+BROWSER Edg/159.0.4402.55
+TITLE 招聘助手 · 可点击原型 v0.7（支线版 · 原版不动）
+PASS 标题带招聘助手
+PASS 品牌名已改
+PASS 新手指引渲染（三闸门 + 7 步）
+PASS 引导单步聚焦：一次只显示一步
+PASS 引导默认停在第 1 步（口述转需求表）
+PASS 引导轨道可切到第 5 步（沟通池对照）
+PASS 边界说明在
+PASS 需求表页渲染（口述输入）
+PASS 口述有默认内容
+PASS 口述→需求表转换生效
+PASS 需求表字段已填
+PASS 需求表字段卡渲染
+PASS 需求表→JD 转换生效
+PASS JD 内容含岗位职责
+PASS JD 指纹可复现
+PASS 写入岗位档案后跳到 job 页
+PASS 岗位档案渲染
+PASS 能力档位表在
+PASS 硬性条件可点头
+PASS 简历采集渲染 12 份
+PASS 候选人数据 12 条
+PASS 解析明细弹层打开
+PASS 开始页渲染
+PASS 初筛台渲染（模型匹配摘要）
+PASS 渠道分类筛选在
+PASS 三出口文案在
+PASS 初筛行已结构化（scr-row）
+PASS 匹配摘要已结构化（ms-card）
+PASS 淘汰按钮已降权（ghost）
+PASS 初筛台有硬门槛配置入口
+PASS 硬门槛覆盖项目/实习/专业
+PASS 硬门槛弹层含可配置项
+PASS 硬门槛共 6 项可切换
+PASS 专业硬门槛已启用
+PASS 专业硬门槛值已保存
+PASS 专业硬门槛重算命中 c11
+PASS c11 摘要显示专业硬缺
+PASS 渠道筛选生效
+PASS c01 直接邀面生效
+PASS 分流出口留痕
+PASS 淘汰弹层标注理由可选
+PASS 歧视性理由仍被拦截
+PASS 空理由可淘汰（理由可选）
+PASS 空理由不留理由文本
+PASS 改判为通过：状态不是 rejected
+PASS 改判为通过留痕
+PASS 改判为待定：状态不是 rejected
+PASS 改判待定后不残留淘汰理由
+PASS 改判为淘汰仍走可选理由弹层
+PASS c03 进入沟通池生效
+PASS 沟通池渲染（三键+自动采集）
+PASS 沟通池按渠道分堆
+PASS 沟通池有淘汰/邀面两键
+PASS 沟通池不再手填沟通内容
+PASS 渠道深链存在（真实可点跳转）
+PASS 沟通池有多选搜集范围
+PASS 时间段有 3 个可选项
+PASS 渠道有 3 个可选项
+PASS 时间段可取消勾选
+PASS 渠道可取消勾选
+PASS 批量搜集结果弹层渲染
+PASS 批量搜集命中并回写
+PASS 批量采集留痕写入
+PASS 沟通池列表标记已批量搜集
+PASS 自动采集弹层含会话+对照
+PASS 对照体现会话补全硬条件
+PASS 会话对照后转邀面生效
+PASS 自动采集会话留痕
+PASS 沟通记录标注来源为自动采集
+PASS 邀约审核台 G2 渲染
+PASS 话术改动升版本 v2
+PASS 邀约确认后进入 invited
+PASS 面试多轮渲染
+PASS 面试初始为待排期
+PASS 排期确认进入面试中
+PASS 排期后操作含改期/反馈
+PASS 当前在一面
+PASS 改期生效并留状态
+PASS 一面反馈已收
+PASS 四维评分已存
+PASS 推进到二面
+PASS 二面轮次入列
+PASS 推进到终面
+PASS 面试轮次时间线无 undefined
+PASS 终面后推进 offer
+PASS 人工发 offer
+PASS 确认入职
+PASS 漏斗复盘 G3 渲染
+PASS 漏斗含入职段
+PASS 漏斗无 undefined（环节名正确）
+PASS 漏斗去掉发布层，从投递起算
+PASS 漏斗不再有发布 1 个岗位
+PASS 漏斗分段为投递→初筛→邀约→排期→Offer已发→入职
+PASS 初筛只算通过链路，不含待定
+PASS 初筛口径注明不含待定
+PASS 已排期口径含面试及后续
+PASS Offer已发只算已发出
+PASS 漏斗各阶段带转化率
+PASS 复盘页展示阶段转化率与 Offer 已发
+PASS G3 关批生效
+PASS 能力库渲染
+PASS AI 助手四场景渲染
+PASS 演示登录生效
+PASS 功能地图边界渲染
+PASS 功能地图记录本轮迭代
+PASS 420px 窄屏无横向溢出（0px）
+PASS 420px 沟通池多选搜集无横向溢出（0px）
+---
+SMOKE PROBLEMS []
