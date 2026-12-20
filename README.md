@@ -7,10 +7,10 @@
 >
 > 求职端仍是面向求职者的半自动投递助手原型：**岗位采集 → JD 拆解 → 能力判定 → 话术 → 发送 → 跟进 → 复盘**，关键节点保留人工确认。`prompts/` 是同一批真实数据上的 **JD 要求项分类 Prompt 迭代**（3281 条要求项、340 条人工金标、12 个模型对比）。需求侧 PRD 到 **FR-73**，开发开工前先读 **[`docs/开发交接包.md`](docs/开发交接包.md)**。
 
-**在线体验（双入口，不用下载）**：https://seedsun1106.github.io/job-search-assistant/
+**在线体验（双入口，不用下载）**：https://seedsun1106.github.io/job-search-recruit-assistant/
 
-- 求职助手：https://seedsun1106.github.io/job-search-assistant/prototype/%E6%8A%95%E9%80%92%E6%B5%81%E6%B0%B4%E7%BA%BF.html
-- 招聘助手：https://seedsun1106.github.io/job-search-assistant/recruit-assistant/
+- 求职助手：https://seedsun1106.github.io/job-search-recruit-assistant/prototype/%E6%B1%82%E8%81%8C%E5%8A%A9%E6%89%8B.html
+- 招聘助手：https://seedsun1106.github.io/job-search-recruit-assistant/recruit-assistant/
 
 ![原型截图](assets/原型截图.png)
 
@@ -111,12 +111,12 @@ flowchart LR
 
 ## 快速体验
 
-**在线打开**：https://seedsun1106.github.io/job-search-assistant/ （GitHub Pages 双入口；求职助手原型直达：https://seedsun1106.github.io/job-search-assistant/prototype/%E6%8A%95%E9%80%92%E6%B5%81%E6%B0%B4%E7%BA%BF.html ）
+**在线打开**：https://seedsun1106.github.io/job-search-recruit-assistant/ （GitHub Pages 双入口；求职助手原型直达：https://seedsun1106.github.io/job-search-recruit-assistant/prototype/%E6%B1%82%E8%81%8C%E5%8A%A9%E6%89%8B.html ）
 
 也可以下载单文件版，**双击即可打开**，无需后端与安装：
 
 ```
-prototype/投递流水线.html
+prototype/求职助手.html
 ```
 
 也可以起本地服务跑源文件：
@@ -134,7 +134,7 @@ python -m http.server 8000
 prototype/
   app.html            原型源文件（单 IIFE）
   proto_data.js       演示数据（428 岗 / 4219 条要求，已脱敏）
-  投递流水线.html      打包后的单文件，可直接双击
+  求职助手.html        打包后的单文件，可直接双击
   _smoke.js           255 条冒烟断言
 recruit-assistant/    招聘端：招聘助手可点击原型 v0.7
   index.html          目录入口，自动跳转到招聘助手原型

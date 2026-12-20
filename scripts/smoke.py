@@ -3,7 +3,7 @@
 
 用法：
     python scripts/smoke.py            # 测 prototype/app.html
-    python scripts/smoke.py --packed   # 测打包产物 投递流水线.html
+    python scripts/smoke.py --packed   # 测打包产物 求职助手.html
 
 做的事：把 prototype/_smoke.js 注入页面副本 → 起本地静态服务 → Chrome headless
 跑一遍 → 取回 <pre id="smoke"> 的结果 → 打印。退出码非 0 表示有 FAIL。
@@ -39,7 +39,7 @@ def free_port():
 
 
 def build_page(packed):
-    src = os.path.join(BASE, "投递流水线.html" if packed else "app.html")
+    src = os.path.join(BASE, "求职助手.html" if packed else "app.html")
     if not os.path.exists(src):
         raise SystemExit("找不到页面：" + src)
     html = open(src, encoding="utf-8").read()
@@ -97,7 +97,7 @@ def main():
         print(text)
         fails = [ln for ln in text.split("\n") if ln.startswith("FAIL")]
         print("=" * 60)
-        print("目标：%s" % ("投递流水线.html（打包版）" if packed else "app.html（源文件）"))
+        print("目标：%s" % ("求职助手.html（打包版）" if packed else "app.html（源文件）"))
         print("结果：%s" % ("全部通过" if not fails else "%d 项失败" % len(fails)))
         return 0 if not fails else 1
     finally:

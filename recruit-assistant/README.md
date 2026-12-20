@@ -2,7 +2,7 @@
 
 > 求职助手的镜像支线：把「我该不该投」翻成「这个人要不要见」。面向招聘执行者，一条主线串起需求表 → 岗位档案 → 简历采集 → 初筛 → 沟通池 → 邀约 → 面试 → 漏斗复盘，三处关键节点必须由人点头。
 
-**在线体验**：https://seedsun1106.github.io/job-search-assistant/recruit-assistant/
+**在线体验**：https://seedsun1106.github.io/job-search-recruit-assistant/recruit-assistant/
 
 ## 这一版在做什么
 
