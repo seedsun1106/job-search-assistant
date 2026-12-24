@@ -1,0 +1,2 @@
+{"id": "CAP01", "name": "提示词设计", "spoken": "设计6段式提示词模板", "strong_evidence": ["用120条样本做人工评测，把结构化输出可用率从71%提到88%"], "boundary": "仅短剧脚本场景"}
+{"id": "CAP02", "name": "数据分析", "spoken": "SQL 取数与指标跟进", "strong_evidence": ["每周用 SQL 跟进核心指标"], "boundary": ""}

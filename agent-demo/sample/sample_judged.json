@@ -1,0 +1,51 @@
+[
+ {
+  "company": "广州云栈智能科技有限公司",
+  "title": "AI 产品经理（实习）",
+  "url": "https://www.zhipin.com/job_detail/abc123.html?ka=search_list_1",
+  "salary": "200-300元/天",
+  "ratio": 0.62,
+  "learn": [],
+  "decision": "投",
+  "hard_ok": true,
+  "hard_hits": []
+ },
+ {
+  "company": "某数据科技有限公司",
+  "title": "产品实习生（增长）",
+  "url": "https://www.zhipin.com/job_detail/def456.html",
+  "salary": "150-200元/天",
+  "ratio": 0.4,
+  "learn": [
+   "增长活动复盘"
+  ],
+  "decision": "待确定",
+  "hard_ok": true,
+  "hard_hits": []
+ },
+ {
+  "company": "某大厂",
+  "title": "AI 产品经理",
+  "url": "https://www.zhipin.com/job_detail/ghi789.html",
+  "salary": "300-400元/天",
+  "ratio": 0.2,
+  "learn": [],
+  "decision": "不投",
+  "hard_ok": false,
+  "hard_hits": [
+   "学历要求硕士及以上",
+   "3年经验"
+  ]
+ },
+ {
+  "company": "某初创公司",
+  "title": "AI 产品助理",
+  "url": "https://www.zhipin.com/job_detail/jkl012.html",
+  "salary": "120-150元/天",
+  "ratio": 0.0,
+  "learn": [],
+  "decision": "无判定",
+  "hard_ok": true,
+  "hard_hits": []
+ }
+]

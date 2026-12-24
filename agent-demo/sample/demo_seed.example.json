@@ -1,0 +1,179 @@
+{
+ "_meta": {
+  "generated_at": "2026-12-22 12:42:57",
+  "source": {
+   "judged": "sample/sample_judged.json",
+   "all": [
+    "sample/sample_all.json"
+   ],
+   "greetings": "sample/sample_greetings.json"
+  },
+  "note": "由 adapt_export.py 生成；matched/gaps/reason/summary 流水线未产出，留空"
+ },
+ "stats": {
+  "total": 4,
+  "投": 1,
+  "待定": 1,
+  "不投": 1,
+  "无判定": 1,
+  "有话术": 2,
+  "已发": 1
+ },
+ "profile": {
+  "name": "",
+  "headline": "",
+  "projects": [],
+  "skills": [
+   {
+    "name": "提示词设计",
+    "level": 3,
+    "evidence": "用120条样本做人工评测，把结构化输出可用率从71%提到88%",
+    "evOk": true
+   },
+   {
+    "name": "数据分析",
+    "level": 3,
+    "evidence": "每周用 SQL 跟进核心指标",
+    "evOk": true
+   }
+  ],
+  "confirmed": true,
+  "at": "12-22 12:42",
+  "prompt": "capabilities.jsonl",
+  "ms": 0,
+  "tokens": 0
+ },
+ "jobs": [
+  {
+   "id": "jabc123",
+   "url": "https://www.zhipin.com/job_detail/abc123.html?ka=search_list_1",
+   "company": "广州云栈智能科技有限公司",
+   "title": "AI 产品经理（实习）",
+   "salary": "200-300元/天",
+   "city": "广州",
+   "summary": "",
+   "raw": "岗位职责：负责 AI 助手类产品的需求分析与原型设计，输出 PRD 与交互稿；跟进模型效果评测，迭代提示词与评测集。任职要求：本科及以上在读，每周到岗不少于 4 天；熟练使用 Axure 或 Figma；有 AI 产品或大模型应用项目经验；熟悉 SQL 取数。",
+   "verdict": "投",
+   "score": 62,
+   "ratio": 0.62,
+   "matched": [],
+   "gaps": [],
+   "reason": "",
+   "learn": [],
+   "hardOk": true,
+   "hardHits": [],
+   "decision": null,
+   "decidedAt": null,
+   "at": "12-22 12:42",
+   "prompt": "流水线判定",
+   "ms": 0,
+   "tokens": 0,
+   "msg": {
+    "text": "您好，我是2027届数据科学与大数据技术本科生，可实习每周5天、尽快到岗。看到岗位要求“跟进模型效果评测，迭代提示词与评测集”，我做过短剧脚本助手项目：设计6段式提示词模板，用120条样本做人工评测，把结构化输出可用率从71%提到88%，可直接上手。另外熟悉 Axure 原型与 SQL 取数。如需沟通细节，随时找我。",
+    "aiText": "您好，我是2027届数据科学与大数据技术本科生，可实习每周5天、尽快到岗。看到岗位要求“跟进模型效果评测，迭代提示词与评测集”，我做过短剧脚本助手项目：设计6段式提示词模板，用120条样本做人工评测，把结构化输出可用率从71%提到88%，可直接上手。另外熟悉 Axure 原型与 SQL 取数。如需沟通细节，随时找我。",
+    "edited": false,
+    "followup": "您好，补充一下我的作品集：github.com/seedsun1106/kuake-qic-prompt-lab，里面有提示词与评测集原文，方便您快速看细节。",
+    "at": "12-22 12:42",
+    "sentAt": "12-20 10:15",
+    "reply": false,
+    "prompt": "greetings.json",
+    "ms": 0,
+    "tokens": 0
+   }
+  },
+  {
+   "id": "jdef456",
+   "url": "https://www.zhipin.com/job_detail/def456.html",
+   "company": "某数据科技有限公司",
+   "title": "产品实习生（增长）",
+   "salary": "150-200元/天",
+   "city": "广州",
+   "summary": "",
+   "raw": "负责用户增长相关需求分析、数据看板搭建与活动复盘。要求：每周 4 天，实习 3 个月以上；会用 SQL；有数据分析项目优先。",
+   "verdict": "待定",
+   "score": 40,
+   "ratio": 0.4,
+   "matched": [],
+   "gaps": [],
+   "reason": "",
+   "learn": [
+    "增长活动复盘"
+   ],
+   "hardOk": true,
+   "hardHits": [],
+   "decision": null,
+   "decidedAt": null,
+   "at": "12-22 12:42",
+   "prompt": "流水线判定",
+   "ms": 0,
+   "tokens": 0,
+   "msg": {
+    "text": "您好，我是2027届数据科学与大数据技术本科生，每周可实习5天、尽快到岗。看到岗位需要 SQL 取数与活动复盘，我做过校园二手交易小程序项目，独立拆了3期需求并按留存优先排期，每周用 SQL 跟进核心指标。如需沟通细节，随时找我。",
+    "aiText": "您好，我是2027届数据科学与大数据技术本科生，每周可实习5天、尽快到岗。看到岗位需要 SQL 取数与活动复盘，我做过校园二手交易小程序项目，独立拆了3期需求并按留存优先排期，每周用 SQL 跟进核心指标。如需沟通细节，随时找我。",
+    "edited": false,
+    "followup": "",
+    "at": "12-22 12:42",
+    "sentAt": null,
+    "reply": false,
+    "prompt": "greetings.json",
+    "ms": 0,
+    "tokens": 0
+   }
+  },
+  {
+   "id": "jjkl012",
+   "url": "https://www.zhipin.com/job_detail/jkl012.html",
+   "company": "某初创公司",
+   "title": "AI 产品助理",
+   "salary": "120-150元/天",
+   "city": "广州",
+   "summary": "",
+   "raw": "协助产品经理整理需求。",
+   "verdict": "无判定",
+   "score": 0,
+   "ratio": 0.0,
+   "matched": [],
+   "gaps": [],
+   "reason": "",
+   "learn": [],
+   "hardOk": true,
+   "hardHits": [],
+   "decision": null,
+   "decidedAt": null,
+   "at": "12-22 12:42",
+   "prompt": "流水线判定",
+   "ms": 0,
+   "tokens": 0,
+   "msg": null
+  },
+  {
+   "id": "jghi789",
+   "url": "https://www.zhipin.com/job_detail/ghi789.html",
+   "company": "某大厂",
+   "title": "AI 产品经理",
+   "salary": "300-400元/天",
+   "city": "深圳",
+   "summary": "",
+   "raw": "硕士及以上学历，3 年以上产品经验，负责大模型平台产品规划。熟悉 RAG、Agent 方向优先。",
+   "verdict": "不投",
+   "score": 20,
+   "ratio": 0.2,
+   "matched": [],
+   "gaps": [],
+   "reason": "",
+   "learn": [],
+   "hardOk": false,
+   "hardHits": [
+    "学历要求硕士及以上",
+    "3年经验"
+   ],
+   "decision": null,
+   "decidedAt": null,
+   "at": "12-22 12:42",
+   "prompt": "流水线判定",
+   "ms": 0,
+   "tokens": 0,
+   "msg": null
+  }
+ ]
+}

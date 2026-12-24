@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>求职流水线 · 真 AI Demo v0.1</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#f5f6f8; --card:#fff; --line:#e6e8ec; --line2:#f0f1f4;
+--ink:#16181d; --sub:#6b7280; --sub2:#9ca3af;
+--acc:#2563eb; --acc-bg:#eff4ff;
+--red:#d92d20; --red-bg:#fef3f2;
+--green:#067647; --green-bg:#ecfdf3;
+--amber:#b54708; --amber-bg:#fffaeb;
+--purple:#6941c6; --purple-bg:#f4f3ff;
+--r:10px;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:13px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+button:disabled{opacity:.5;cursor:not-allowed}
+::selection{background:#dbeafe}
+.shell{display:grid;grid-template-columns:216px minmax(0,1fr);height:100%}
+aside{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.brand{padding:16px 16px 12px;border-bottom:1px solid var(--line2)}
+.brand h1{font-size:14px;font-weight:650;letter-spacing:.2px}
+.brand p{font-size:11px;color:var(--sub2);margin-top:2px}
+nav{padding:8px 10px;flex:1;overflow:auto}
+.nitem{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 9px;border-radius:10px;cursor:pointer;color:#3f4652;font-size:13px;margin-bottom:2px}
+.nitem:hover{background:#f5f6f8}
+.nitem.on{background:var(--acc-bg);color:var(--acc);font-weight:600}
+.nitem .ic{width:18px;height:18px;display:grid;place-items:center;border-radius:6px;background:#f0f1f4;font-size:11px;color:var(--sub);font-weight:600}
+.nitem.on .ic{background:var(--acc);color:#fff}
+.nitem .n{font-size:11px;color:var(--sub2);font-variant-numeric:tabular-nums}
+.nitem.on .n{color:var(--acc)}
+.nitem .n.warn{color:var(--red);font-weight:600}
+.navsec{font-size:11px;color:var(--sub2);letter-spacing:.6px;padding:10px 8px 5px;font-weight:600}
+.asfoot{padding:12px 14px;border-top:1px solid var(--line2);font-size:11px;color:var(--sub2);line-height:1.7}
+main{overflow:auto}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(245,246,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1180px;margin:0 auto;padding:13px 26px 11px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.topbar h2{font-size:16px;font-weight:650;letter-spacing:.2px}
+.topbar .lede{font-size:12px;color:var(--sub)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 26px 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.card h3{font-size:14px;font-weight:650;margin-bottom:4px}
+.card .hint{font-size:12px;color:var(--sub);line-height:1.7}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:12px;line-height:1.5;cursor:pointer}
+.btn:hover{border-color:#cfd4dc}
+.btn.sm{padding:4px 10px;font-size:12px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn.pri:hover{background:#1d4ed8}
+.btn.ghost{border-color:transparent;background:#f0f1f4}
+.btn.dan{color:var(--red);border-color:#fecdca}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600;line-height:1.6;white-space:nowrap}
+.pill.b{background:var(--acc-bg);color:var(--acc)}
+.pill.g{background:var(--green-bg);color:var(--green)}
+.pill.r{background:var(--red-bg);color:var(--red)}
+.pill.a{background:var(--amber-bg);color:var(--amber)}
+.pill.p{background:var(--purple-bg);color:var(--purple)}
+.pill.z{background:#f0f1f4;color:var(--sub)}
+textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.7;resize:vertical;outline:none;background:#fff}
+textarea:focus,input:focus,select:focus{border-color:#93c5fd;box-shadow:0 0 0 3px #dbeafe}
+input[type=text],input[type=password],select{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;outline:none;background:#fff}
+label.f{display:block;font-size:12px;color:var(--sub);margin:10px 0 4px}
+.small{font-size:11px;color:var(--sub2)}
+.msg-ok{background:var(--green-bg);border:1px solid #abefc6;color:var(--green);border-radius:10px;padding:8px 12px;font-size:12px;margin-top:10px}
+.msg-err{background:var(--red-bg);border:1px solid #fecdca;color:var(--red);border-radius:10px;padding:8px 12px;font-size:12px;margin-top:10px;line-height:1.7}
+.msg-busy{background:var(--acc-bg);border:1px solid #bfdbfe;color:var(--acc);border-radius:10px;padding:8px 12px;font-size:12px;margin-top:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:#3f4652;font-size:12px}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.tab .n{font-size:11px;color:var(--sub2)}
+.tab.on .n{color:#dbeafe}
+.job{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:10px;background:#fff}
+.job.picked{border-color:#93c5fd;background:#f8fbff}
+.job h4{font-size:13.5px;font-weight:650}
+.job .meta{font-size:12px;color:var(--sub);margin-top:2px}
+.job .reason{margin-top:8px;font-size:12.5px;line-height:1.7}
+.sub{font-size:11px;color:var(--sub2);margin-top:2px}
+.kv{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:999px;background:#f0f1f4;color:#3f4652}
+.chip.ok{background:var(--green-bg);color:var(--green)}
+.chip.gap{background:var(--red-bg);color:var(--red)}
+.chip.soft{background:var(--amber-bg);color:var(--amber)}
+details{margin-top:8px}
+summary{cursor:pointer;font-size:12px;color:var(--acc);font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+details ul{margin:6px 0 0 16px;font-size:12px;color:#3f4652;line-height:1.8}
+.skill{display:grid;grid-template-columns:130px 96px minmax(0,1fr);gap:10px;align-items:start;padding:9px 0;border-top:1px solid var(--line2)}
+.skill:first-child{border-top:0}
+.skill .nm{font-weight:600;font-size:13px}
+.skill .ev{font-size:12px;color:var(--sub);line-height:1.65}
+.skill .ev.bad{color:var(--red)}
+.dots{display:inline-flex;gap:4px;margin-top:5px;cursor:pointer}
+.dots i{width:14px;height:6px;border-radius:3px;background:#e5e7eb;display:block}
+.dots i.on{background:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:22px;font-weight:700;letter-spacing:-.5px}
+.stat span{font-size:11px;color:var(--sub)}
+.bar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#f0f1f4;margin-top:8px}
+.bar i{display:block;height:100%}
+.log{font-size:11px;color:var(--sub);line-height:1.9;font-family:ui-monospace,Menlo,monospace}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:#16181d;color:#fff;padding:8px 14px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:99;max-width:80vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.preset-note{background:var(--amber-bg);border:1px solid #fedf89;color:#7a2e0e;border-radius:10px;padding:8px 12px;font-size:12px;line-height:1.7;margin-top:12px}
+@media (max-width:900px){.shell{grid-template-columns:1fr}aside{display:none}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.skill{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand">
+      <h1>求职流水线</h1>
+      <p>真 AI Demo v0.1 · 一条竖切</p>
+    </div>
+    <nav id="nav"></nav>
+    <div class="asfoot">
+      真链路：简历 → 拆档 → JD 判定 → 话术 → 复盘<br>
+      Key 与数据只存本机浏览器
+    </div>
+  </aside>
+  <main>
+    <div class="topbar"><div class="in" id="topbar"></div></div>
+    <div class="wrap" id="view"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+function now(){var d=new Date(),p=function(n){return ("0"+n).slice(-2)};return p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())}
+function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("on")},2300)}
+
+/* ---------- 存储 ---------- */
+var LS="job_copilot_demo_v1";
+var DEFAULT_CFG={provider:"zhipu",base:"http://127.0.0.1:8787/v1",model:"glm-4-flash",key:""};
+var S={};
+try{S=JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){S={}}
+if(!S.cfg)S.cfg=JSON.parse(JSON.stringify(DEFAULT_CFG));
+if(!S.jobs)S.jobs=[];
+if(!S.draft)S.draft={resume:"",jd:""};
+if(!S.log)S.log=[];
+if(S.tab===undefined)S.tab="todo";
+if(S.autoMsg===undefined)S.autoMsg=true;
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+
+var U={view:"prep",busy:{},err:{},sel:null,reviewId:null};
+
+var PROVIDERS={
+ deepseek:{name:"DeepSeek",base:"https://api.deepseek.com/v1",model:"deepseek-chat"},
+ ark:{name:"豆包方舟（Ark）",base:"https://ark.cn-beijing.volces.com/api/v3",model:""},
+ moonshot:{name:"Kimi（Moonshot）",base:"https://api.moonshot.cn/v1",model:"moonshot-v1-8k"},
+ zhipu:{name:"智谱 GLM（bigmodel 本地代理·推荐）",base:"http://127.0.0.1:8787/v1",model:"glm-4-flash"},
+ zhipuDirect:{name:"智谱 GLM（官方直连·浏览器会被跨域拦）",base:"https://open.bigmodel.cn/api/paas/v4",model:"glm-4-flash"},
+ custom:{name:"自定义（OpenAI 兼容）",base:"",model:""}
+};
+
+/* ---------- 三个任务的提示词（集中在这一处，带版本号） ---------- */
+var PROMPTS={
+ profile:{v:"profile@v1",sys:[
+  "你是「求职流水线」的简历拆解器。把用户的简历拆成结构化能力档案，只输出一个 JSON 对象，不要输出解释或 Markdown。",
+  "输出格式：{\"name\":\"姓名或空\",\"headline\":\"一句话定位\",\"projects\":[{\"name\":\"项目名\",\"role\":\"角色\",\"time\":\"时间\",\"result\":\"一句结果\"}],\"skills\":[{\"name\":\"能力名，8字以内\",\"level\":1到4的整数,\"evidence\":\"简历原文中的一句原话\"}]}",
+  "规则：",
+  "1. skills 输出 5-8 项，必须是简历里真有依据的能力，不要编造。",
+  "2. level 定义：1=知道/浅尝；2=做过并写过；3=独立负责并拿到结果；4=主责+可量化成果+可复用。",
+  "3. evidence 必须逐字摘录简历原文（不要改写、不要拼接）；找不到原文就留空，并把 level 设为 1。",
+  "4. 不要输出 JSON 以外的任何内容。"
+ ].join("\n")},
+ job:{v:"job@v2",sys:[
+  "你是「求职流水线」的岗位匹配分析器。根据候选人的能力档案分析一份 JD，只输出一个 JSON 对象，不要输出解释或 Markdown。",
+  "输出格式：{\"company\":\"公司名，没有就空\",\"title\":\"岗位名\",\"salary\":\"薪资，没有就空\",\"city\":\"城市，没有就空\",\"summary\":\"一句话说清这个岗做什么\",\"verdict\":\"投|待定|不投\",\"score\":0到100的整数,\"matched\":[{\"skill\":\"档案里的能力名\",\"evidence\":\"为什么匹配\"}],\"gaps\":[{\"skill\":\"缺的能力\",\"hard\":true或false,\"note\":\"为什么是缺口\"}],\"reason\":\"一句话结论\"}",
+  "规则：",
+  "1. 只按档案里已有的能力判断；档案里没有的能力一律算缺口，不要替候选人假设。",
+  "2. JD 里写「必须/硬性/至少 N 年/限」的算 hard=true；加分项、优先项算 hard=false。",
+  "3. verdict 规则（流水线口径：FIT_PASS=0.45、FIT_MAYBE=0.35，score=ratio×100）：score≥45 且没有硬缺→投；35-44，或有且只有 1 项硬缺→待定；<35 或硬缺多于 1 项→不投；JD 不足 200 字→无判定。",
+  "4. matched 里的 skill 必须出现在档案 skills 的 name 中。",
+  "5. 不要输出 JSON 以外的任何内容。"
+ ].join("\n")},
+ msg:{v:"msg@v1",sys:[
+  "你是求职者的开场话术助手。写一条发给招聘方的第一条消息（BOSS / HR 场景），只输出一个 JSON 对象：{\"message\":\"...\"}",
+  "要求：",
+  "1. 80-150 字，口语、简洁，不要「贵司」「您好」反复堆砌，不要感叹号堆砌，不要括号备注。",
+  "2. 第一句写清应聘什么岗位、为什么来。",
+  "3. 中间只引用「匹配证据」里给定的 1-2 条事实，不能编造任何经历或数字。",
+  "4. 最后一句给对方一个容易回复的问题，或写明可到岗时间。",
+  "5. 不要输出 JSON 以外的任何内容。"
+ ].join("\n")},
+ retro:{v:"retro@v1",sys:[
+  "你是求职复盘教练。根据这批岗位的分析与决定记录，找出漏斗卡点和下一步优化，只输出一个 JSON 对象：{\"diagnosis\":\"2-3句诊断\",\"suggestions\":[\"建议1\",\"建议2\",\"建议3\"]}",
+  "规则：诊断必须引用记录里的真实数字或岗位，不要泛泛而谈；建议要具体可执行。不要输出 JSON 以外的任何内容。"
+ ].join("\n")}
+};
+
+/* ---------- 示例输入 ---------- */
+var SAMPLE_RESUME=[
+"陈晓，2027 届数据科学与大数据技术本科，求职方向：AI 产品经理 / 产品实习生（广州，每周可实习 4-5 天）。",
+"",
+"项目经历",
+"1. 短剧脚本助手（个人项目，2026.09-2026.11，独立负责）",
+"- 设计 6 段式提示词模板，把短剧分镜脚本的生成时间从 40 分钟降到 8 分钟",
+"- 访谈 12 位短剧创作者，输出需求优先级清单，保留 3 个高频功能",
+"- 用 120 条样本做人工评测，把结构化输出的可用率从 71% 提到 88%",
+"2. 校园二手交易小程序（课程项目，2025.03-2025.06，产品负责人）",
+"- 独立拆了 3 期需求，按留存优先排期",
+"- 每周跟研发对齐排期，推动 2 个核心页面按时上线",
+"",
+"技能：Axure 原型、Figma、SQL、Python 基础、提示词设计、用户访谈"
+].join("\n");
+var SAMPLE_JD=[
+"公司：广州云栈智能科技有限公司",
+"岗位：AI 产品经理（实习）",
+"薪资：200-300 元/天；广州；每周至少 4 天，实习 3 个月以上，表现优秀可转正",
+"",
+"岗位职责：",
+"1. 负责 AI 助手类产品的需求分析与原型设计，输出 PRD 与交互稿",
+"2. 跟进模型效果评测，和算法、研发一起迭代提示词与评测集",
+"3. 参与用户访谈，整理反馈并排优先级",
+"",
+"任职要求：",
+"1. 本科及以上在读，每周到岗不少于 4 天",
+"2. 熟练使用 Axure 或 Figma，能独立画原型",
+"3. 有 AI 产品或大模型应用相关项目经验",
+"4. 熟悉 SQL 取数，能用数据说话",
+"5. 计算机、统计、信息管理等相关专业优先"
+].join("\n");
+
+/* ---------- 模型调用 ---------- */
+function callLLM(msgs,opts){
+ opts=opts||{};
+ var c=S.cfg;
+ if(!c.key) return Promise.reject(new Error("还没填 API Key：去左侧「设置」里填上就能真跑"));
+ var base=String(c.base||"").replace(/\/+$/,"");
+ if(!base) return Promise.reject(new Error("还没填 Base URL"));
+ if(!c.model) return Promise.reject(new Error("还没填模型名（方舟要填推理接入点 ID）"));
+ var body={model:c.model,temperature:(opts.temperature==null?0.2:opts.temperature),max_tokens:opts.maxTokens||1500,messages:msgs};
+ var useJson=opts.json!==false; if(useJson)body.response_format={type:"json_object"};
+ var t0=Date.now();
+ function fire(b){return fetch(base+"/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+c.key},body:JSON.stringify(b)})}
+ function log(o){o.at=now();o.task=opts.task||"";S.log.unshift(o);if(S.log.length>30)S.log.length=30;save()}
+ return fire(body).then(function(r){
+  if(r.status===400&&useJson){
+   return r.text().then(function(tx){
+    if(/response_format|json_object/i.test(tx)){delete body.response_format;return fire(body)}
+    throw new Error("API 400："+tx.slice(0,200));
+   });
+  }
+  if(!r.ok)return r.text().then(function(tx){throw new Error("API "+r.status+"："+tx.slice(0,200))});
+  return r;
+ }).then(function(r){return r.json()}).then(function(d){
+  var txt=(d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content)||"";
+  if(!txt)throw new Error("模型返回为空");
+  var ms=Date.now()-t0,tk=(d.usage&&d.usage.total_tokens)||0;
+  log({ms:ms,tokens:tk,ok:true});
+  return {text:txt,ms:ms,tokens:tk};
+ }).catch(function(err){
+  var em=String(err&&err.message||err);
+  if(/Failed to fetch|NetworkError|Load failed/i.test(em)){em+="（连不上：① 先双击同目录「启动Demo.bat」拉起本地代理；② 服务商要选「智谱 GLM（bigmodel 本地代理）」，Base URL 为 http://127.0.0.1:8787/v1；③ 要在本地双击打开这个 HTML，别用 https 链接开）";err=new Error(em)}
+  log({ms:Date.now()-t0,ok:false,err:em.slice(0,140)});
+  throw err;
+ });
+}
+function parseJSON(t){
+ t=String(t||"").trim();
+ t=t.replace(/^```(?:json)?\s*/i,"").replace(/```\s*$/,"");
+ var a=t.indexOf("{"),b=t.lastIndexOf("}");
+ if(a>=0&&b>a)t=t.slice(a,b+1);
+ return JSON.parse(t);
+}
+function normTxt(x){return String(x||"").replace(/\s+/g,"")}
+
+/* ---------- 业务动作 ---------- */
+function profileReady(){return !!(S.profile&&S.profile.skills&&S.profile.skills.length)}
+
+function doParseProfile(){
+ var resume=String(S.draft.resume||"").trim();
+ if(normTxt(resume).length<60){U.err.prep="简历太短了（至少 60 字），先粘贴完整一点的简历";render();return}
+ U.busy.profile=true;U.err.prep="";render();
+ callLLM([{role:"system",content:PROMPTS.profile.sys},{role:"user",content:"简历原文：\n"+resume}],{task:"拆简历"})
+ .then(function(r){
+  var o=parseJSON(r.text);
+  var p={name:String(o.name||""),headline:String(o.headline||""),projects:[],skills:[],confirmed:false,at:now(),prompt:PROMPTS.profile.v,ms:r.ms,tokens:r.tokens};
+  (o.projects||[]).slice(0,6).forEach(function(x){if(x&&x.name)p.projects.push({name:String(x.name),role:String(x.role||""),time:String(x.time||""),result:String(x.result||"")})});
+  var nr=normTxt(resume);
+  (o.skills||[]).slice(0,12).forEach(function(x){
+   if(!x||!x.name)return;
+   var lv=Math.max(1,Math.min(4,Math.round(+x.level||1)));
+   var ev=String(x.evidence||"").trim();
+   p.skills.push({name:String(x.name).slice(0,20),level:lv,evidence:ev,evOk:!!(ev&&nr.indexOf(normTxt(ev))>=0)});
+  });
+  if(!p.skills.length)throw new Error("模型没拆出能力项，换个模型或重试一次");
+  S.profile=p;save();U.busy.profile=false;
+  toast("档案拆好了："+p.skills.length+" 项能力，逐条校对一下");
+  render();
+ }).catch(function(err){
+  U.busy.profile=false;U.err.prep=String(err.message||err);render();
+ });
+}
+
+function doAnalyzeJD(autoMsg){
+ var jd=String(S.draft.jd||"").trim();
+ if(normTxt(jd).length<40){U.err.todo="JD 太短了，先粘贴岗位描述";render();return}
+ if(!profileReady()){U.err.todo="还没有能力档案：先去「准备」把简历拆了";render();return}
+ if(U.busy.jd)return;
+ U.busy.jd=true;U.err.todo="";U.busy.jdmsg=!!autoMsg;render();
+ var prof=JSON.stringify({headline:S.profile.headline,skills:S.profile.skills.map(function(s){return {name:s.name,level:s.level,evidence:s.evidence}})});
+ callLLM([{role:"system",content:PROMPTS.job.sys},{role:"user",content:"候选人能力档案：\n"+prof+"\n\n岗位 JD：\n"+jd}],{task:"分析 JD"})
+ .then(function(r){
+  var o=parseJSON(r.text);
+  var v=["投","待定","不投"].indexOf(o.verdict)>=0?o.verdict:"待定";
+  var job={id:"j"+Date.now(),raw:jd,company:String(o.company||"（未写公司）"),title:String(o.title||"（未写岗位）"),salary:String(o.salary||""),city:String(o.city||""),summary:String(o.summary||""),verdict:v,score:Math.max(0,Math.min(100,Math.round(+o.score||0))),matched:(o.matched||[]).slice(0,6),gaps:(o.gaps||[]).slice(0,6),reason:String(o.reason||""),decision:null,at:now(),prompt:PROMPTS.job.v,ms:r.ms,tokens:r.tokens,msg:null};
+  S.jobs.unshift(job);S.draft.jd="";save();
+  if(autoMsg&&v==="投"){
+   return genMsgFor(job).then(
+    function(){U.busy.jd=false;U.busy.jdmsg=false;U.tab="todo";U.reviewId=job.id;toast("分析完成：建议「投」，话术也写好了，去审核台看");render()},
+    function(e2){U.busy.jd=false;U.busy.jdmsg=false;U.tab="todo";U.err.todo="JD 已分析完，但话术没写成："+String(e2.message||e2);render()}
+   );
+  }
+  U.busy.jd=false;U.busy.jdmsg=false;U.tab="todo";toast("分析完成：建议「"+v+"」");render();
+ }).catch(function(err){
+  U.busy.jd=false;U.busy.jdmsg=false;U.err.todo=String(err.message||err);render();
+ });
+}
+
+function genMsgFor(job){
+ var prof=JSON.stringify({headline:S.profile.headline,skills:S.profile.skills.map(function(s){return {name:s.name,level:s.level}}) });
+ var matched=(job.matched||[]).map(function(m){return m.skill+"："+(m.evidence||"")}).join("\n");
+ var user="候选人档案：\n"+prof+"\n\n应聘岗位："+job.title+"（"+job.company+"）\n岗位摘要："+job.summary+"\n\n匹配证据：\n"+(matched||"（无，只写来意与可到岗时间，不要编造经历）");
+ return callLLM([{role:"system",content:PROMPTS.msg.sys},{role:"user",content:user}],{task:"写话术",temperature:0.4})
+ .then(function(r){
+  var o=parseJSON(r.text);
+  var text=String(o.message||"").trim();
+  if(!text)throw new Error("模型没写出话术");
+  job.msg={text:text,aiText:text,edited:false,at:now(),sentAt:null,reply:false,prompt:PROMPTS.msg.v,ms:r.ms,tokens:r.tokens};
+  save();return job;
+ });
+}
+
+function summaryForRetro(){
+ var a=0,t=0,h=0,r=0,sent=0,rep=0;
+ S.jobs.forEach(function(j){a++;if(j.decision==="投")t++;else if(j.decision==="待定")h++;else if(j.decision==="不投")r++;if(j.msg&&j.msg.sentAt){sent++;if(j.msg.reply)rep++}});
+ var lines=S.jobs.slice(0,30).map(function(j){
+  return "- "+j.company+"｜"+j.title+"｜建议:"+j.verdict+"("+j.score+")｜决定:"+(j.decision||"未决定")+(j.gaps&&j.gaps.length?("｜缺口:"+j.gaps.map(function(g){return g.skill+(g.hard?"(硬)":"")}).join("、")):"")+"｜"+(j.reason||"");
+ });
+ return {n:{analyzed:a,tou:t,hold:h,reject:r,sent:sent,replied:rep},text:lines.join("\n")};
+}
+
+/* ---------- 渲染 ---------- */
+var VIEWS={
+ prep:{t:"准备 · 我的能力档案",d:"把简历交给 AI 拆成「能力 × 档位 × 原句证据」；你可以逐条改档，确认后供 JD 判定和写话术引用。",ic:"档"},
+ todo:{t:"待办 · 确认台",d:"粘贴 JD，AI 给出 投 / 待定 / 不投 的建议和理由；你点头才算数。",ic:"2"},
+ review:{t:"审核台",d:"AI 写话术，你逐条改；不点「标记已发」不会进下一步。",ic:"4"},
+ follow:{t:"跟进",d:"已经标记发送的岗位与话术；有回复就勾一下，复盘要用。",ic:"5"},
+ retro:{t:"复盘",d:"这一轮投了哪些、卡在哪；AI 给一条诊断。",ic:"7"},
+ set:{t:"设置 · AI 连接",d:"填 OpenAI 兼容接口的 Base URL / 模型 / API Key；只存在你本机浏览器。",ic:"设"}
+};
+var NAVORDER=["prep","todo","review","follow","retro"];
+function counts(){
+ var todo=S.jobs.filter(function(j){return !j.decision}).length;
+ var review=S.jobs.filter(function(j){return j.decision==="投"&&!(j.msg&&j.msg.sentAt)}).length;
+ var follow=S.jobs.filter(function(j){return j.msg&&j.msg.sentAt}).length;
+ return {todo:todo,review:review,follow:follow};
+}
+
+function renderNav(){
+ var c=counts(),h="";
+ NAVORDER.forEach(function(k){
+  var v=VIEWS[k],bd="";
+  if(k==="todo"&&c.todo)bd="<span class='n warn'>"+c.todo+"</span>";
+  if(k==="review"&&c.review)bd="<span class='n'>"+c.review+"</span>";
+  h+="<div class='nitem"+(U.view===k?" on":"")+"' data-go='"+k+"'><span class='ic'>"+v.ic+"</span><span>"+v.t.split(" ·")[0]+"</span>"+bd+"</div>";
+ });
+ h+="<div class='navsec'>配置</div>";
+ var on=U.view==="set";
+ h+="<div class='nitem"+(on?" on":"")+"' data-go='set'><span class='ic'>设</span><span>设置</span>"+(S.cfg.key?"":"<span class='n warn'>未配</span>")+"</div>";
+ $("#nav").innerHTML=h;
+}
+function renderTop(){
+ var v=VIEWS[U.view]||VIEWS.prep;
+ var extra="";
+ if(!S.cfg.key)extra+="<span class='pill a'>未配 API Key</span>";
+ else extra+="<span class='pill g'>AI 已连接 · "+E(S.cfg.model||"未填模型")+"</span>";
+ $("#topbar").innerHTML="<h2>"+v.t+"</h2><div class='lede'>"+v.d+"</div><div class='spacer'></div>"+extra;
+}
+
+function msgs(bk){
+ var e="";
+ if(U.busy[bk||U.view])e+="<div class='msg-busy'>AI 正在处理… 通常 3-15 秒，别关页面</div>";
+ if(U.err[U.view])e+="<div class='msg-err'><b>没成功：</b>"+E(U.err[U.view])+"</div>";
+ return e;
+}
+
+function lvDots(idx,lv){
+ var h="<span class='dots' title='点一下改档：1 浅尝 / 2 做过 / 3 独立负责 / 4 主责+量化'>";
+ for(var i=1;i<=4;i++)h+="<i class='"+(i<=lv?"on":"")+"' data-act='lv' data-i='"+idx+"' data-v='"+i+"'></i>";
+ return h+"</span> <span class='small'>L"+lv+"</span>";
+}
+
+function vPrep(){
+ var r=S.draft.resume||"",h="<div class='card'>";
+ h+="<h3>① 粘贴简历</h3><div class='hint'>纯文本就行（把图片里的文字复制出来）。AI 只做拆解，不改写你的经历。</div>";
+ h+="<div style='margin-top:10px'><textarea id='taResume' rows='10' placeholder='把简历全文粘贴到这里…'>"+E(r)+"</textarea></div>";
+ h+="<div class='row' style='margin-top:10px'>";
+ h+="<button class='btn sm' data-act='sampleResume'>填入示例简历</button><button class='btn sm' data-act='clearResume'>清空</button><span class='spacer'></span>";
+ h+="<button class='btn pri' data-act='parseProfile'"+(U.busy.profile?" disabled":"")+">"+(U.busy.profile?"AI 正在拆…":"AI 拆成能力档案 →")+"</button></div>";
+ h+=msgs("profile");
+ h+="</div>";
+ if(profileReady()){
+  var p=S.profile;
+  h+="<div class='card'>";
+  h+="<div class='row'><h3>② 能力档案</h3>"+(p.confirmed?"<span class='pill g'>已确认</span>":"<span class='pill a'>待校对</span>")+"<span class='spacer'></span><span class='small'>"+E(p.prompt||"")+" · "+((p.ms||0)/1000).toFixed(1)+"s · "+((p.tokens||0))+" tokens</span></div>";
+  h+="<div class='hint'>"+(p.name?E(p.name)+" · ":"")+E(p.headline||"")+"</div>";
+  if(p.projects.length){
+   h+="<div style='margin-top:10px;display:flex;gap:6px;flex-wrap:wrap'>";
+   p.projects.forEach(function(x){h+="<span class='chip'>"+E(x.name)+(x.role?" · "+E(x.role):"")+"</span>"});
+   h+="</div>";
+  }
+  h+="<div style='margin-top:8px'>";
+  p.skills.forEach(function(s,i){
+   h+="<div class='skill'><div><div class='nm'>"+E(s.name)+"</div>"+lvDots(i,s.level)+"</div>";
+   h+="<div></div>";
+   h+="<div class='ev"+(s.evOk?"":" bad")+"'>"+(s.evidence?("“"+E(s.evidence)+"”"):"（无原文证据）")+(s.evOk?"":" <b>· 这句在简历原文里没找到，建议改档或改证据</b>")+"</div></div>";
+  });
+  h+="</div>";
+  h+="<div class='row' style='margin-top:12px'><span class='hint' style='flex:1'>档位是给 AI 的参考，不是判决；点小横条直接改档。确认后，JD 判定会只按这份档案来算。</span>";
+  h+="<button class='btn' data-act='reparseProfile'"+((U.busy.profile||p.confirmed)?" disabled":"")+">重新拆</button>";
+  if(p.confirmed)h+="<button class='btn' data-act='unconfirmProfile'>改一下档案</button>";
+  else h+="<button class='btn pri' data-act='confirmProfile'>确认档案 →</button>";
+  h+="</div></div>";
+ }
+ return h;
+}
+
+function badge4(v){return v==="投"?"<span class='pill g'>建议 投</span>":v==="不投"?"<span class='pill r'>建议 不投</span>":v==="无判定"?"<span class='pill z'>无判定</span>":"<span class='pill a'>建议 待定</span>"}
+function badgeDec(v){return v==="投"?"<span class='pill g'>已决定：投</span>":v==="不投"?"<span class='pill r'>已决定：不投</span>":"<span class='pill a'>已决定：待定</span>"}
+function jobCard(j,ctx){
+ var h="<div class='job"+(U.reviewId===j.id?" picked":"")+"'>";
+ h+="<div class='row'><h4>"+E(j.company)+" · "+E(j.title)+"</h4><span class='spacer'></span>"+badge4(j.verdict)+"<span class='pill b'>匹配 "+j.score+"</span></div>";
+ h+="<div class='meta'>"+(j.salary?E(j.salary)+" · ":"")+(j.city?E(j.city)+" · ":"")+"分析于 "+E(j.at)+(j.decision?" · "+badgeDec(j.decision):"")+(j.ratio!=null?" · ratio "+E(String(j.ratio)):"")+"</div>";
+ if(j.url||(j.hardHits&&j.hardHits.length))h+="<div class='meta'>"+(j.url?"<a href='"+E(j.url)+"' target='_blank' rel='noopener'>打开原岗位 ↗</a>":"")+(j.hardHits&&j.hardHits.length?"　硬否决："+E(j.hardHits.join("、")):"")+"</div>";
+ if(j.summary)h+="<div class='sub' style='margin-top:6px'>"+E(j.summary)+"</div>";
+ if(j.reason)h+="<div class='reason'><b>结论：</b>"+E(j.reason)+"</div>";
+ if(j.matched&&j.matched.length){h+="<div class='kv'>";j.matched.forEach(function(m){h+="<span class='chip ok' title='"+E(m.evidence||"")+"'>✓ "+E(m.skill)+"</span>"});h+="</div>"}
+ if(j.gaps&&j.gaps.length){h+="<div class='kv'>";j.gaps.forEach(function(g){h+="<span class='chip "+(g.hard?"gap":"soft")+"' title='"+E(g.note||"")+"'>"+(g.hard?"硬缺 ":"缺口 ")+E(g.skill)+"</span>"});h+="</div>"}
+ h+="<details><summary>看匹配与缺口的理由</summary><ul>";
+ (j.matched||[]).forEach(function(m){h+="<li><b>✓ "+E(m.skill)+"</b>："+E(m.evidence||"")+"</li>"});
+ (j.gaps||[]).forEach(function(g){h+="<li><b>"+(g.hard?"✕ 硬缺 ":"缺口 ")+E(g.skill)+"</b>："+E(g.note||"")+"</li>"});
+ h+="</ul><div class='small' style='margin-top:6px'>"+E(j.prompt||"")+" · "+((j.ms||0)/1000).toFixed(1)+"s · "+((j.tokens||0))+" tokens</div></details>";
+ h+="<div class='row' style='margin-top:10px'>";
+ h+="<button class='btn sm"+(j.decision==="投"?" pri":"")+"' data-act='decide' data-id='"+j.id+"' data-v='投'>投</button>";
+ h+="<button class='btn sm"+(j.decision==="待定"?" pri":"")+"' data-act='decide' data-id='"+j.id+"' data-v='待定'>待定</button>";
+ h+="<button class='btn sm"+(j.decision==="不投"?" pri":"")+"' data-act='decide' data-id='"+j.id+"' data-v='不投'>不投</button>";
+ h+="<span class='spacer'></span>";
+ if(j.decision==="投")h+="<button class='btn sm' data-act='goReview' data-id='"+j.id+"'>去审核台写话术 →</button>";
+ h+="</div></div>";
+ return h;
+}
+
+function vTodo(){
+ var h="<div class='card'>";
+ h+="<h3>粘贴一份新 JD</h3><div class='hint'>整段复制过来即可（岗位名、职责、任职要求）。"+(profileReady()?"":" <b style='color:var(--red)'>还没档案：先去「准备」拆简历。</b>")+"</div>";
+ h+="<div style='margin-top:10px'><textarea id='taJD' rows='7' placeholder='把 JD 全文粘贴到这里…'>"+E(S.draft.jd||"")+"</textarea></div>";
+ h+="<div class='row' style='margin-top:10px'>";
+ h+="<button class='btn sm' data-act='sampleJD'>填入示例 JD</button><button class='btn sm' data-act='clearJD'>清空</button>";
+ h+="<label style='display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);cursor:pointer'><input type='checkbox' id='autoMsg' "+(S.autoMsg?"checked":"")+">一键模式：若建议「投」，顺带把开场话术也写了</label>";
+ h+="<span class='spacer'></span>";
+ h+="<button class='btn pri' data-act='analyzeJD'"+(U.busy.jd?" disabled":"")+">"+(U.busy.jd?(U.busy.jdmsg?"AI 正在分析并写话术…":"AI 正在分析…"):"AI 分析这份 JD →")+"</button></div>";
+ h+=msgs("jd");
+ h+="</div>";
+ var c=counts();
+ var tabs=[["todo","待确认",c.todo],["hold","待定池",S.jobs.filter(function(j){return j.decision==="待定"}).length],["rej","不投记录",S.jobs.filter(function(j){return j.decision==="不投"}).length],["all","全部",S.jobs.length]];
+ h+="<div class='tabs'>";
+ tabs.forEach(function(t){h+="<button class='tab"+(S.tab===t[0]?" on":"")+"' data-act='tab' data-v='"+t[0]+"'>"+t[1]+"<span class='n'>"+t[2]+"</span></button>"});
+ h+="</div>";
+ var list=S.jobs.filter(function(j){
+  if(S.tab==="todo")return !j.decision;
+  if(S.tab==="hold")return j.decision==="待定";
+  if(S.tab==="rej")return j.decision==="不投";
+  return true;
+ });
+ if(!S.jobs.length)h+="<div class='card'><div class='hint'>还没有分析过岗位。上面粘一份 JD 试试；没 API Key 先去左侧「设置」。</div></div>";
+ else if(!list.length)h+="<div class='card'><div class='hint'>这一栏现在是空的。</div></div>";
+ else list.forEach(function(j){h+=jobCard(j)});
+ return h;
+}
+
+function vReview(){
+ var queue=S.jobs.filter(function(j){return j.decision==="投"&&!(j.msg&&j.msg.sentAt)});
+ var h="";
+ if(!queue.length){
+  h+="<div class='card'><h3>审核台是空的</h3><div class='hint'>在「待办」里对某条岗位点「投」后，会出现在这里；AI 写好的话术也会进这里等你改。</div><div style='margin-top:10px'><button class='btn' data-go='todo'>去待办 →</button></div></div>";
+  return h;
+ }
+ if(!U.reviewId||!queue.some(function(j){return j.id===U.reviewId}))U.reviewId=queue[0].id;
+ h+="<div class='tabs'>";
+ queue.forEach(function(j){h+="<button class='tab"+(U.reviewId===j.id?" on":"")+"' data-act='pickReview' data-id='"+j.id+"'>"+E(j.company.slice(0,10))+" · "+E(j.title)+"</button>"});
+ h+="</div>";
+ var j=null;queue.forEach(function(x){if(x.id===U.reviewId)j=x});if(!j)j=queue[0];
+ h+="<div class='card'>";
+ h+="<div class='row'><h3>"+E(j.company)+" · "+E(j.title)+"</h3><span class='pill b'>匹配 "+j.score+"</span><span class='spacer'></span><span class='small'>"+(j.msg?("话术来源："+E(j.msg.prompt||"ai")+(j.msg.ms?(" · "+(j.msg.ms/1000).toFixed(1)+"s"):"")):"还没写话术")+"</span></div>";
+ h+="<div class='hint' style='margin-top:4px'>"+(j.reason?("判定理由："+E(j.reason)):"")+"</div>";
+ if(j.matched&&j.matched.length){h+="<div class='kv'>";j.matched.forEach(function(m){h+="<span class='chip ok'>可引用："+E(m.skill)+"</span>"});h+="</div>"}
+ if(j.msg){
+  h+="<div style='margin-top:12px'><textarea id='taMsg' rows='5' data-id='"+j.id+"'>"+E(j.msg.text)+"</textarea></div>";
+  if(j.msg.followup)h+="<div class='hint' style='margin-top:6px'><b>跟进模板（greetings.followup）：</b>"+E(j.msg.followup)+"</div>";
+  h+="<div class='row' style='margin-top:8px'><span class='small'>"+(j.msg.edited?"已手改（会记下你的修改偏好样本）":"AI 原稿")+" · 直接改文字即可，自动保存</span><span class='spacer'></span>";
+  h+="<button class='btn sm' data-act='genMsg' data-id='"+j.id+"'"+(U.busy.msg?" disabled":"")+">"+(U.busy.msg?"正在重写…":"换一版")+"</button>";
+  h+="<button class='btn sm' data-act='copyMsg' data-id='"+j.id+"'>复制话术</button>";
+  h+="<button class='btn pri' data-act='markSent' data-id='"+j.id+"'>标记已发 → 进入跟进</button>";
+  h+="</div>";
+ }else{
+  h+="<div class='row' style='margin-top:12px'><span class='hint' style='flex:1'>还没写话术。AI 只会引用上面「可引用」里的能力证据，不编造经历。</span>";
+  h+="<button class='btn pri' data-act='genMsg' data-id='"+j.id+"'"+(U.busy.msg?" disabled":"")+">"+(U.busy.msg?"AI 正在写…":"AI 写开场话术")+"</button></div>";
+ }
+ h+=msgs("msg");
+ h+="</div>";
+ return h;
+}
+
+function vFollow(){
+ var list=S.jobs.filter(function(j){return j.msg&&j.msg.sentAt});
+ var h="";
+ if(!list.length)return "<div class='card'><h3>还没有已发的岗位</h3><div class='hint'>在「审核台」点「标记已发」后，那条岗位和话术会出现在这里。</div><div style='margin-top:10px'><button class='btn' data-go='review'>去审核台 →</button></div></div>";
+ h+="<div class='card'><div class='hint'>Demo 不替你发送消息，只记账：你在 BOSS 手动发完，回来点「标记已发」。</div></div>";
+ list.forEach(function(j){
+  h+="<div class='job'><div class='row'><h4>"+E(j.company)+" · "+E(j.title)+"</h4><span class='spacer'></span><span class='pill z'>"+E(j.msg.sentAt)+" 已发</span>"+(j.msg.reply?"<span class='pill g'>有回复</span>":"<span class='pill a'>待回复</span>")+"</div>";
+  h+="<div class='reason' style='white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;margin-top:8px'>"+E(j.msg.text)+"</div>";
+  h+="<div class='row' style='margin-top:8px'><button class='btn sm' data-act='toggleReply' data-id='"+j.id+"'>"+(j.msg.reply?"改回待回复":"标记有回复")+"</button></div></div>";
+ });
+ return h;
+}
+
+function vRetro(){
+ var s=summaryForRetro(),n=s.n;
+ var rate=n.sent?Math.round(n.replied/n.sent*100):null;
+ var h="<div class='stats'>";
+ h+="<div class='stat'><b>"+n.analyzed+"</b><span>分析过 JD</span></div>";
+ h+="<div class='stat'><b>"+n.tou+"</b><span>决定投</span></div>";
+ h+="<div class='stat'><b>"+n.hold+"</b><span>待定</span></div>";
+ h+="<div class='stat'><b>"+n.reject+"</b><span>不投</span></div>";
+ h+="<div class='stat'><b>"+n.sent+"</b><span>已发</span></div>";
+ h+="<div class='stat'><b>"+(rate==null?"—":rate+"%")+"</b><span>回复率</span></div>";
+ h+="</div>";
+ h+="<div class='card'><h3>这轮去了哪</h3><div class='bar'><i style='width:"+(n.analyzed?Math.round(n.tou/n.analyzed*100):0)+"%;background:#2563eb'></i><i style='width:"+(n.analyzed?Math.round(n.hold/n.analyzed*100):0)+"%;background:#f79009'></i><i style='width:"+(n.analyzed?Math.round(n.reject/n.analyzed*100):0)+"%;background:#d92d20'></i></div><div class='small' style='margin-top:6px'>蓝=投 · 橙=待定 · 红=不投</div></div>";
+ h+="<div class='card'><div class='row'><h3>AI 复盘</h3><span class='spacer'></span><button class='btn pri' data-act='runRetro'"+(U.busy.retro?" disabled":"")+">"+(U.busy.retro?"AI 正在复盘…":"AI 复盘这一轮")+"</button></div>";
+ if(S.retro){
+  h+="<div class='reason' style='margin-top:8px'><b>诊断：</b>"+E(S.retro.diagnosis)+"</div>";
+  h+="<ul style='margin:6px 0 0 16px;line-height:1.9'>";
+  (S.retro.suggestions||[]).forEach(function(x){h+="<li>"+E(x)+"</li>"});
+  h+="</ul><div class='small' style='margin-top:6px'>"+E(S.retro.prompt||"")+" · "+E(S.retro.at||"")+"</div>";
+ }else h+="<div class='hint' style='margin-top:6px'>至少决定过几条岗位再点，AI 会按你这批的真实数字给诊断。</div>";
+ h+=msgs("retro");h+="</div>";
+ return h;
+}
+
+function vSet(){
+ var c=S.cfg;
+ var h="<div class='card'><h3>AI 连接（OpenAI 兼容接口）</h3><div class='hint'>请求从你的浏览器直接发给你填的模型厂商，不经过我这边的服务器；Key 只存本机 localStorage。</div>";
+ h+="<label class='f'>服务商预设</label><select id='cfProv'>";
+ Object.keys(PROVIDERS).forEach(function(k){h+="<option value='"+k+"'"+(c.provider===k?" selected":"")+">"+PROVIDERS[k].name+"</option>"});
+ h+="</select>";
+ h+="<label class='f'>Base URL</label><input type='text' id='cfBase' value='"+E(c.base)+"' placeholder='https://api.deepseek.com/v1'>";
+ h+="<label class='f'>模型名</label><input type='text' id='cfModel' value='"+E(c.model)+"' placeholder='deepseek-chat'>";
+ h+="<label class='f'>API Key</label><input type='password' id='cfKey' value='"+E(c.key)+"' placeholder='sk-…'>";
+ h+="<div class='row' style='margin-top:8px'><label class='btn' style='cursor:pointer'>从 ai-config.json 读入 Key<input type='file' id='fileAiCfg' accept='.json,application/json' style='display:none'></label><span class='small'>选 D:\\JD流水线项目\\.local\\ai-config.json，自动填 Key、模型名；智谱地址自动换成代理</span></div>";
+ h+="<div class='row' style='margin-top:12px'><button class='btn pri' data-act='saveCfg'>保存配置</button><button class='btn' data-act='testCfg'"+(U.busy.test?" disabled":"")+">"+(U.busy.test?"测试中…":"测试连接")+"</button><span class='small'>测试会发一条“回复 OK”的短请求</span></div>";
+ h+=msgs("test");
+ h+="<div class='preset-note'><b>智谱怎么连：</b>双击同目录「<b>启动Demo.bat</b>」——它会自动起本地代理（127.0.0.1:8787）并打开本页；服务商选「<b>智谱 GLM（bigmodel 本地代理·推荐）</b>」，模型用 <b>glm-4-flash</b>（和 glm-4.7-flash 是同一个模型，4.7 命名高峰时会 429，默认先用 glm-4-flash 更稳）。智谱官方接口不给浏览器跨域头，所以「官方直连」在普通浏览器里连不上，别选。Key 可点上面「从 ai-config.json 读入」直接读取本机已配好的。</div>";
+ h+="</div>";
+ h+="<div class='card'><div class='row'><h3>调用日志</h3><span class='spacer'></span><span class='small'>最近 "+S.log.length+" 条 · 存在本机</span></div>";
+ if(!S.log.length)h+="<div class='hint'>还没有调用过。</div>";
+ else{h+="<div class='log' style='margin-top:8px'>";S.log.slice(0,12).forEach(function(l){h+="<div>"+E(l.at)+" · "+E(l.task||"—")+" · "+(l.ok?("OK · "+l.ms+"ms · "+(l.tokens||0)+" tokens"):("失败 · "+E(l.err||"")))+"</div>"});h+="</div>"}
+ h+="</div>";
+ h+="<div class='card'><h3>数据</h3><div class='hint'>导入 adapt_export.py 合成的 demo_seed.json（判定.json + greetings.json + all.json）。同 id 的岗位会被覆盖，已有数据不删；清空只删这个 Demo 的本机数据（档案、岗位、话术、日志、Key）。</div><div class='row' style='margin-top:10px'><label class='btn' style='cursor:pointer'>导入 demo_seed.json<input type='file' id='fileImport' accept='.json,application/json' style='display:none'></label>"+(S.importInfo?"<span class='small'>"+E(S.importInfo)+"</span>":"")+"<span class='spacer'></span><button class='btn dan' data-act='resetAll'>清空全部本机数据</button></div></div>";
+ return h;
+}
+
+function render(){
+ renderNav();renderTop();
+ var h="";
+ if(U.view==="prep")h=vPrep();
+ else if(U.view==="todo")h=vTodo();
+ else if(U.view==="review")h=vReview();
+ else if(U.view==="follow")h=vFollow();
+ else if(U.view==="retro")h=vRetro();
+ else if(U.view==="set")h=vSet();
+ $("#view").innerHTML=h;
+}
+
+/* ---------- 事件 ---------- */
+document.addEventListener("input",function(e){
+ var id=e.target.id;
+ if(id==="taResume"){S.draft.resume=e.target.value;save()}
+ if(id==="taJD"){S.draft.jd=e.target.value;save()}
+ if(id==="taMsg"){
+  var jid=e.target.getAttribute("data-id");var j=S.jobs.filter(function(x){return x.id===jid})[0];
+  if(j&&j.msg){var v=e.target.value;j.msg.text=v;j.msg.edited=(v!==j.msg.aiText);save()}
+ }
+});
+document.addEventListener("change",function(e){
+ if(e.target.id==="fileImport"){
+  var f=e.target.files&&e.target.files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+   try{
+    var d=JSON.parse(String(rd.result||""));
+    var jobs=Array.isArray(d)?d:(d.jobs||[]);
+    var add=0,upd=0;
+    jobs.forEach(function(x){
+     if(!x)return;
+     if(!x.id)x.id="j"+(x.url||((x.company||"")+(x.title||"")));
+     if(x.ratio!=null&&x.score==null)x.score=Math.round(+x.ratio*100);
+     if(x.decision===undefined)x.decision=null;
+     var k=-1;for(var i=0;i<S.jobs.length;i++){if(S.jobs[i].id===x.id){k=i;break}}
+     if(k>=0){S.jobs[k]=x;upd++}else{S.jobs.unshift(x);add++}
+    });
+    if(d.profile&&!profileReady())S.profile=d.profile;
+    S.importInfo="已导入 "+(add+upd)+" 条（新增 "+add+" / 更新 "+upd+"）· "+now();
+    save();toast("导入完成："+add+" 新增 / "+upd+" 更新");render();
+   }catch(err){toast("导入失败："+String(err.message||err))}
+   e.target.value="";
+  };
+  rd.readAsText(f,"utf-8");return
+ }
+ if(e.target.id==="fileAiCfg"){
+  var fa=e.target.files&&e.target.files[0];if(!fa)return;
+  var ra=new FileReader();
+  ra.onload=function(){
+   try{
+    var da=JSON.parse(String(ra.result||""));
+    var ka=String(da.apiKey||da.key||da.api_key||"").trim();
+    if(!ka)throw new Error("文件里没有 apiKey");
+    S.cfg.key=ka;
+    var ma=String(da.model||"").trim();if(ma)S.cfg.model=ma;
+    var ba=String(da.baseUrl||da.base||"").trim();
+    if(ba){
+     if(/bigmodel\.cn|z\.ai/i.test(ba)){S.cfg.provider="zhipu";S.cfg.base="http://127.0.0.1:8787/v1"}
+     else{S.cfg.base=ba;if(da.provider&&PROVIDERS[da.provider])S.cfg.provider=da.provider}
+    }
+    save();toast("已读入 Key（尾号 "+ka.slice(-4)+"）· 模型 "+S.cfg.model);render();
+   }catch(err){toast("读取失败："+String(err.message||err))}
+   e.target.value="";
+  };
+  ra.readAsText(fa,"utf-8");return
+ }
+ if(e.target.id==="autoMsg"){S.autoMsg=!!e.target.checked;save()}
+ if(e.target.id==="cfProv"){
+  var k=e.target.value,p=PROVIDERS[k];if(!p)return;
+  if(k!=="custom"){S.cfg.provider=k;S.cfg.base=p.base;if(p.model)S.cfg.model=p.model;if($("#cfBase"))$("#cfBase").value=p.base;if($("#cfModel")&&p.model)$("#cfModel").value=p.model}
+  save();
+ }
+});
+
+document.addEventListener("click",function(e){
+ var t=e.target.closest("[data-go],[data-act]");if(!t)return;
+ var d=t.dataset;
+ if(d.go){U.view=d.go;U.err={};U.busy={};render();return}
+ var act=d.act;if(!act)return;
+ if(act==="lv"){var i=+d.i,v=+d.v;if(S.profile&&S.profile.skills[i]){S.profile.skills[i].level=v;S.profile.confirmed=false;save();render()}return}
+ if(act==="sampleResume"){S.draft.resume=SAMPLE_RESUME;save();render();return}
+ if(act==="clearResume"){S.draft.resume="";save();render();return}
+ if(act==="sampleJD"){S.draft.jd=SAMPLE_JD;save();render();return}
+ if(act==="clearJD"){S.draft.jd="";save();render();return}
+ if(act==="parseProfile"){doParseProfile();return}
+ if(act==="reparseProfile"){doParseProfile();return}
+ if(act==="confirmProfile"){S.profile.confirmed=true;save();toast("档案确认了，去「待办」贴一份 JD 试试");U.view="todo";render();return}
+ if(act==="unconfirmProfile"){S.profile.confirmed=false;save();render();return}
+ if(act==="analyzeJD"){doAnalyzeJD(S.autoMsg!==false);return}  /* 一键模式：分析后若建议投，自动写话术 */
+ if(act==="tab"){S.tab=d.v;save();render();return}
+ if(act==="decide"){
+  var j=S.jobs.filter(function(x){return x.id===d.id})[0];if(!j)return;
+  j.decision=d.v;j.decidedAt=now();save();
+  toast(d.v==="投"?"已记为「投」——去审核台写话术":d.v==="待定"?"已放进待定池":"已记为「不投」");render();return
+ }
+ if(act==="goReview"){j=S.jobs.filter(function(x){return x.id===d.id})[0];if(j){j.decision="投";j.decidedAt=j.decidedAt||now();save();U.reviewId=j.id;U.view="review";render()}return}
+ if(act==="pickReview"){U.reviewId=d.id;render();return}
+ if(act==="genMsg"){
+  var jj=S.jobs.filter(function(x){return x.id===d.id})[0];if(!jj||!S.profile)return;
+  U.busy.msg=true;U.err.review="";render();
+  genMsgFor(jj).then(function(){U.busy.msg=false;toast("话术写好了，改完再点「标记已发」");render()})
+  .catch(function(err){U.busy.msg=false;U.err.review=String(err.message||err);render()});
+  return
+ }
+ if(act==="copyMsg"){
+  var jc=S.jobs.filter(function(x){return x.id===d.id})[0];
+  if(jc&&jc.msg){var ta=$("#taMsg");if(ta)jc.msg.text=ta.value;
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(jc.msg.text).then(function(){toast("复制好了")},function(){toast("复制失败，手动选中复制吧")})}
+   else toast("这个环境不支持一键复制，手动选中复制吧");save()}
+  return
+ }
+ if(act==="markSent"){
+  var js=S.jobs.filter(function(x){return x.id===d.id})[0];if(!js||!js.msg)return;
+  var ta2=$("#taMsg");if(ta2)js.msg.text=ta2.value;
+  if(!js.msg.text.trim()){toast("话术是空的，先写/生成一条");return}
+  js.msg.edited=(js.msg.text!==js.msg.aiText);js.msg.sentAt=now();save();
+  U.view="follow";toast("已标记已发（Demo 不会真发，记得去 BOSS 手动发）");render();return
+ }
+ if(act==="toggleReply"){
+  var jr=S.jobs.filter(function(x){return x.id===d.id})[0];if(jr&&jr.msg){jr.msg.reply=!jr.msg.reply;save();render()}return
+ }
+ if(act==="runRetro"){
+  if(!S.jobs.length){toast("还没有岗位数据，先去待办分析几条");return}
+  if(U.busy.retro)return;
+  U.busy.retro=true;U.err.retro="";render();
+  var s=summaryForRetro();
+  callLLM([{role:"system",content:PROMPTS.retro.sys},{role:"user",content:"本轮记录：\n"+s.text+"\n\n数字：分析 "+s.n.analyzed+"，投 "+s.n.tou+"，待定 "+s.n.hold+"，不投 "+s.n.reject+"，已发 "+s.n.sent+"，有回复 "+s.n.replied}],{task:"复盘"})
+  .then(function(r){
+   var o=parseJSON(r.text);
+   S.retro={diagnosis:String(o.diagnosis||""),suggestions:(o.suggestions||[]).slice(0,5).map(String),at:now(),prompt:PROMPTS.retro.v};save();
+   U.busy.retro=false;render();
+  }).catch(function(err){U.busy.retro=false;U.err.retro=String(err.message||err);render()});
+  return
+ }
+ if(act==="saveCfg"){
+  S.cfg.provider=($("#cfProv")||{}).value||S.cfg.provider;
+  S.cfg.base=String(($("#cfBase")||{}).value||"").trim();
+  S.cfg.model=String(($("#cfModel")||{}).value||"").trim();
+  S.cfg.key=String(($("#cfKey")||{}).value||"").trim();
+  save();toast("配置已保存（只存在这台设备的浏览器里）");render();return
+ }
+ if(act==="testCfg"){
+  S.cfg.provider=($("#cfProv")||{}).value||S.cfg.provider;
+  S.cfg.base=String(($("#cfBase")||{}).value||"").trim();
+  S.cfg.model=String(($("#cfModel")||{}).value||"").trim();
+  S.cfg.key=String(($("#cfKey")||{}).value||"").trim();
+  save();
+  U.busy.test=true;U.err.set="";render();
+  callLLM([{role:"user",content:"只回复两个字母：OK"}],{task:"测试连接",json:false,maxTokens:12})
+  .then(function(r){U.busy.test=false;toast("连接成功："+String(r.text).trim().slice(0,20)+" · "+r.ms+"ms");render()})
+  .catch(function(err){U.busy.test=false;U.err.set=String(err.message||err);render()});
+  return
+ }
+ if(act==="resetAll"){
+  if(!confirm("确认清空这个 Demo 的全部本机数据？"))return;
+  localStorage.removeItem(LS);location.reload();return
+ }
+});
+
+/* ---------- 启动 ---------- */
+var hk=(location.hash||"").replace("#","");
+if(VIEWS[hk])U.view=hk;
+if(!profileReady()&&!S.jobs.length)U.view="prep";
+render();
+})();
+</script>
+</body>
+</html>

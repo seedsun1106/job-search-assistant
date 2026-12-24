@@ -1,0 +1,1111 @@
+{
+  "at": "2026-12-23T10:20:08.983Z",
+  "pass": 184,
+  "fail": 0,
+  "results": [
+    {
+      "id": "T2-a",
+      "name": "初始阶段推导为 todo",
+      "ok": true,
+      "detail": "state=todo"
+    },
+    {
+      "id": "T2-b",
+      "name": "直接调 executeTool 传 decision=「再看看」→ 诊断书（错在哪 + 当前值 + 应有格式）",
+      "ok": true,
+      "detail": "❌ 参数校验失败（工具 decide_job）。错在哪：decision 的当前值=\"再看看\" 不在允许值 [投 / 待定 / 不投] 中。当前值：{\"job_id\":\"demo04\",\"decision\":\"再看看\"}。应为什么格式（JSON Schema）：{\"type\":\""
+    },
+    {
+      "id": "T2-c",
+      "name": "被拒后未写入 decision、阶段未变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T2-d",
+      "name": "未知工具 → 返回可用工具列表",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T2-e",
+      "name": "循环把诊断书作为 role=tool 回传给模型，模型下一轮改合法参数「投」",
+      "ok": true,
+      "detail": "calls=3, decision=投"
+    },
+    {
+      "id": "T2-f",
+      "name": "合法后状态机 todo→review",
+      "ok": true,
+      "detail": "state=review"
+    },
+    {
+      "id": "T2-g",
+      "name": "S.chat 保留 2 条 tool 消息（第 1 条是诊断、第 2 条是成功结果）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T2-h",
+      "name": "assistant 的 trace：第 1 步失败、第 2 步成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T3-a",
+      "name": "maxIter=2 → 只调用模型 2 次后终止",
+      "ok": true,
+      "detail": "calls=2"
+    },
+    {
+      "id": "T3-b",
+      "name": "返回 ok:false / reason:max_iterations，并显示「已达最大轮数，任务未完成」",
+      "ok": true,
+      "detail": "已达最大轮数，任务未完成（max_iterations=2）。已执行：query_state✓ → query_stat"
+    },
+    {
+      "id": "T3-c",
+      "name": "终止消息在对话里（最后一条 assistant，ui.limit=true）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T3-d",
+      "name": "轮数熔断不把状态打进 error",
+      "ok": true,
+      "detail": "state=follow"
+    },
+    {
+      "id": "T4-a",
+      "name": "前 2 次正常执行，第 3 次被拦截（提示含「熔断 / 已拦截」）",
+      "ok": true,
+      "detail": "t3=⛔ 熔断：同一工具「query_state」+ 同一参数已连续第 3 次调用，已拦截、未执行。请换一"
+    },
+    {
+      "id": "T4-b",
+      "name": "拦截后模型仍收到结果并给出最终回答",
+      "ok": true,
+      "detail": "calls=4"
+    },
+    {
+      "id": "T4-c",
+      "name": "trace 记 3 步，第 3 步 note=重复熔断",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T7-a",
+      "name": "压缩前 26 条 → 触发压缩，S.chat 首条是 summary",
+      "ok": true,
+      "detail": "chatLen=15 first=summary"
+    },
+    {
+      "id": "T7-b",
+      "name": "S.chat 压缩到 ≤24",
+      "ok": true,
+      "detail": "len=15"
+    },
+    {
+      "id": "T7-c",
+      "name": "system 保留：规则 / 当前阶段 / 长期记忆 / 用户明确要求 / 摘要",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T7-d",
+      "name": "本次请求只带最近窗口（system + ≤12 条 + 对齐到 user 边界），早期消息不再塞入",
+      "ok": true,
+      "detail": "reqMsgs=14 · system:你是「求职助手」的 Agen | user:历史用户消息 8：帮我看看第 | assistant:历史回复 8：好的，已处理。 | user:历史用户消息 9：帮我看看第 | assistant:历史回复 9：好的，已处理。 | user:历史用户消息 10：帮我看看 | assistant:历史回复 10：好的，已处理 | user:历史用户消息 11：帮我看看 | assistant:历史回复 11：好的，已处理 | user:历史用户消息 12：帮我看看 | assistant:历史回复 12：好的，已处理 | user:历史用户消息 13：帮我看看 | assistant:历史回复 13：好的，已处理 | user:现在继续：查一下状态"
+    },
+    {
+      "id": "T7-e",
+      "name": "最新用户目标（本轮消息）仍在上下文里",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T7-f",
+      "name": "summary 是本地确定性摘要（含「已压缩」和用户说过的话）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T7-g",
+      "name": "S.memory / S.pins 未受影响",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T7-h",
+      "name": "agentRun 正常完成",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T6-a",
+      "name": "第一段：decide_job 写成，状态变为 review",
+      "ok": true,
+      "detail": "state=review"
+    },
+    {
+      "id": "T6-b",
+      "name": "刷新后：阶段、history、对话、档案、岗位都在",
+      "ok": true,
+      "detail": "chat=4/4"
+    },
+    {
+      "id": "T6-c",
+      "name": "刷新后继续对话：模型收到刷新前的 user / tool 消息",
+      "ok": true,
+      "detail": "已恢复，当前阶段 review，demo12 已记为投。"
+    },
+    {
+      "id": "T6-d",
+      "name": "中途刷新（悬空 tool_calls）启动时自动补 tool 占位",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T8-a",
+      "name": "S.agentDebug 记了 2 轮（request + response）",
+      "ok": true,
+      "detail": "rounds=2"
+    },
+    {
+      "id": "T8-b",
+      "name": "第 2 轮 request 含 system / user / assistant[tool_calls] / tool[tool_call_id]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T8-c",
+      "name": "对话页调试面板渲染出 messages（[system] / [tool] / tool_call_id=call_t8_1）",
+      "ok": true,
+      "detail": "len=5790 {\"panel\":true,\"tc\":true,\"sys\":true,\"tool\":true,\"dbgFlag\":true} head=<div class='card'><div class='row'><h3>对话 · 用自然语言指挥 Agent</h3><span class='pill b'>阶段：follow</span><span class='small'>自"
+    },
+    {
+      "id": "T8-d",
+      "name": "调试关闭时不写 S.agentDebug",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "SM-a",
+      "name": "初始（无档案无岗位）→ prep",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "SM-b",
+      "name": "prep 直接 mark_sent → 状态机拒绝，state 不变",
+      "ok": true,
+      "detail": "❌ 状态机拒绝执行 mark_sent：当前阶段是 prep（还没拆简历），不能执行 mark_sent。非法转移，已拒绝；请先 parse"
+    },
+    {
+      "id": "SM-c",
+      "name": "prep 直接 analyze_jd → 拒绝",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "SM-d",
+      "name": "error 安全态：只读 query_state 仍可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "SM-e",
+      "name": "error 安全态：parse_resume 可作恢复路径（成功 → todo）",
+      "ok": true,
+      "detail": "ok=true state=todo msg={\"profile\":{\"name\":\"测试\",\"headline\":\"测试\",\"skills\":[{\"name\":\"提示词设计\",\"level\":2,\"evi"
+    },
+    {
+      "id": "SM-f",
+      "name": "reset → prep",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "SM-g",
+      "name": "mark_sent 由 Agent 调：用户取消 → 返回「用户取消」、不写 sentAt、状态不变",
+      "ok": true,
+      "detail": "用户取消：未标记已发（状态未改变）。不要重试 mark_sent；告诉用户已取消，需要时让用户在审核"
+    },
+    {
+      "id": "SM-h",
+      "name": "mark_sent 用户确认 → sentAt 写入，状态 review→follow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "REG-1",
+      "name": "准备页「AI 拆成能力档案」：S.profile 有 3 项 skills、evOk、阶段 prep→todo",
+      "ok": true,
+      "detail": "state=todo"
+    },
+    {
+      "id": "REG-2",
+      "name": "待办页「AI 分析这份 JD」：生成 job；autoMsg 建议投自动写话术；U.err.todo 为空",
+      "ok": true,
+      "detail": "err=\"\""
+    },
+    {
+      "id": "REG-3",
+      "name": "按钮动作走同一状态机：analyze_jd→todo、write_opener→review",
+      "ok": true,
+      "detail": "state=review"
+    },
+    {
+      "id": "REG-4",
+      "name": "待办 decide 按钮：记为待定（review 保持 review）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "REG-5",
+      "name": "待办 decide 按钮：改回投",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "REG-6",
+      "name": "审核台「换一版」：msg 重写为第 2 版",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "REG-7",
+      "name": "审核台「标记已发」：sentAt 写入，状态→follow，视图→跟进",
+      "ok": true,
+      "detail": "state=follow view=follow"
+    },
+    {
+      "id": "REG-8",
+      "name": "跟进「标记有回复」：reply 切为 true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "REG-9",
+      "name": "复盘页「AI 复盘这一轮」：S.retro 写入，状态→retro",
+      "ok": true,
+      "detail": "state=retro"
+    },
+    {
+      "id": "REG-10",
+      "name": "设置页「测试连接」：成功 toast",
+      "ok": true,
+      "detail": "连接成功：OK · 0ms"
+    },
+    {
+      "id": "REG-11",
+      "name": "设置页「导入 demo_seed.json」：12 条新增，importInfo 写入",
+      "ok": true,
+      "detail": "已导入 12 条（新增 12 / 更新 0）· 12-23 18:18"
+    },
+    {
+      "id": "REG-12",
+      "name": "7 个视图（原 6 + 对话）都能 render 不报错",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A1-a",
+      "name": ".docx → 调 mammoth.extractRawText，文本写入 S.draft.resume",
+      "ok": true,
+      "detail": "ok:87"
+    },
+    {
+      "id": "A1-b",
+      "name": ".pdf → 调 pdfjs getDocument/getTextContent，文本写入 S.draft.resume",
+      "ok": true,
+      "detail": "ok:93"
+    },
+    {
+      "id": "A1-c",
+      "name": ".md → 直接读文本并清洗（不加载解析库），写入 S.draft.resume",
+      "ok": true,
+      "detail": "ok:82"
+    },
+    {
+      "id": "A1-d",
+      "name": ".txt → 直接读文本，写入 S.draft.resume（原 md 文本被替换）",
+      "ok": true,
+      "detail": "ok:71"
+    },
+    {
+      "id": "A1-e",
+      "name": ".doc → 提示「旧版 .doc 读不了…另存为 .docx」，原文本不动",
+      "ok": true,
+      "detail": "err:旧版 .doc 读不了，用 Word 打开后「另存为 .docx」再传"
+    },
+    {
+      "id": "A1-f",
+      "name": ".png → 提示只支持 PDF / .docx / .md / .txt，原文本不动",
+      "ok": true,
+      "detail": "err:只支持 PDF / .docx / .md / .txt（这个文件是 .png）"
+    },
+    {
+      "id": "A1-g",
+      "name": ">5MB → 提示文件太大，原文本不动",
+      "ok": true,
+      "detail": "err:文件太大了（>5MB），确认一下是不是传错文件"
+    },
+    {
+      "id": "A1-h",
+      "name": "准备页渲染上传区（#resumeDrop + #fileResume + accept 列表 + 说明）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A1-i",
+      "name": "失败原因红字显示在上传区下方，文本框里仍是上一次成功的文本",
+      "ok": true,
+      "detail": "<div class='upload-status' id='resumeUploadStatus'><span class='err'>文件太大了（&gt;5MB），确认一下是不"
+    },
+    {
+      "id": "A2-a",
+      "name": "md 清洗：**加粗** / ## 标题 / - 列表 / > 引用 / [文字](url) 标记去掉",
+      "ok": true,
+      "detail": "\"简历\\n\\n项目经历\\n\\n短剧脚本助手：设计 6 段式提示词模板，生成时间从 40 分钟降到 8 分钟\\n访\""
+    },
+    {
+      "id": "A2-b",
+      "name": "md 清洗：普通中文段落一字不少",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A2-c",
+      "name": "md 清洗：``` 围栏行去掉，正文保留",
+      "ok": true,
+      "detail": "\"代码块里的 **保留** 原样\\n正文\""
+    },
+    {
+      "id": "A3-a",
+      "name": "mock 抽取只有 22 字 → 报错「没从文件里提取到文字…」，S.draft.resume 不变",
+      "ok": true,
+      "detail": "err:没从文件里提取到文字（少于 60 字）：请确认文件内容，或直接复制文字粘贴"
+    },
+    {
+      "id": "A3-b",
+      "name": "mock 抽取 ≥60 字 → 写入 S.draft.resume，长度正确",
+      "ok": true,
+      "detail": "ok:108"
+    },
+    {
+      "id": "A3-c",
+      "name": "图片/扫描型 PDF（提取 0 字）→ 提示「没从这份 PDF 里提取到文字…扫描件/图片版…」，原文本不动",
+      "ok": true,
+      "detail": "err:没从这份 PDF 里提取到文字（可能是扫描件/图片版），请改用 Word 版，或复制文字粘贴"
+    },
+    {
+      "id": "A3-d",
+      "name": "乱码 PDF（替换符/非法字符占比过高）→ 提示乱码并建议改用 Word 版，原文本不动",
+      "ok": true,
+      "detail": "err:这份 PDF 提取出来的文字像是乱码（字体编码不支持），请改用 Word 版，或复制文字粘贴"
+    },
+    {
+      "id": "A4-a",
+      "name": "mock 35,000 字 → 写入 30,000 字，返回 truncated:true",
+      "ok": true,
+      "detail": "ok:30000"
+    },
+    {
+      "id": "A4-b",
+      "name": "截断提示：上传区状态与 toast 都含「截断」与 30,000",
+      "ok": true,
+      "detail": "简历较长：已截断，只保留前 30,000 字"
+    },
+    {
+      "id": "A5-a",
+      "name": "准备页初始有上传区，且上传状态为空（不进 S）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A5-b",
+      "name": "点击上传区 → 触发隐藏 input#fileResume.click()",
+      "ok": true,
+      "detail": "_clicked=1"
+    },
+    {
+      "id": "A5-c",
+      "name": "解析中：busy + 上传区 class=drop disabled + 「正在读取 …」，重复文件被挡（只处理第一个）",
+      "ok": true,
+      "detail": "err=busy"
+    },
+    {
+      "id": "A5-d",
+      "name": "解析中再点上传区：不再打开文件框",
+      "ok": true,
+      "detail": "_clicked=1"
+    },
+    {
+      "id": "A5-e",
+      "name": "解析完成 → 写入 S.draft.resume，上传区显示「已读取：拖进来的.docx · N 字」",
+      "ok": true,
+      "detail": "ok:78"
+    },
+    {
+      "id": "A5-f",
+      "name": "drop 事件（拖拽）→ 走同一解析流程并写入 S.draft.resume",
+      "ok": true,
+      "detail": "拖放上传的 Markdown 简"
+    },
+    {
+      "id": "A5-g",
+      "name": "change 事件（选文件）→ 解析成功且 input.value 被重置（同一文件可再选）",
+      "ok": true,
+      "detail": "value=\"\""
+    },
+    {
+      "id": "A5-h",
+      "name": "上传后刷新（重启）→ 文本框里还是上次的文本（存在 localStorage）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A5-i",
+      "name": "「清空」同时清空文本框与上传区状态（U.resumeUpload=null）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A5-j",
+      "name": "CDN 加载失败 → 「解析库没加载上（首次用需要联网加载一次）…」提示，页面不崩、原文本不动",
+      "ok": true,
+      "detail": "解析库没加载上（首次用需要联网加载一次），可以重试，或直接把简历文字粘贴到下面"
+    },
+    {
+      "id": "A5-k",
+      "name": "CDN 断网时 .md/.txt 仍可用（不依赖任何库）",
+      "ok": true,
+      "detail": "ok:83"
+    },
+    {
+      "id": "A6-a",
+      "name": "docx：mammoth 段落间 \\n\\n（含空段落 \\n\\n\\n\\n）压成单换行，4 段 → 4 行、不夹空行",
+      "ok": true,
+      "detail": "\"林小舟\\n求职方向：AI 产品经理（Agent 方向）\\n广东财经大学 数据科学与大数据技术 本\""
+    },
+    {
+      "id": "A6-b",
+      "name": "docx：空段落去掉，正文文字一字不少",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A6-c",
+      "name": ".md 原有空行保留（docx 归一只作用于 Word，不影响 md/txt）",
+      "ok": true,
+      "detail": "\"第一段：负责需求拆解与原型设计，跑通 7 个工具与状态机。\\n\""
+    },
+    {
+      "id": "B1-a",
+      "name": "Ctrl+Enter → true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "B1-b",
+      "name": "Cmd+Enter（metaKey）→ true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "B1-c",
+      "name": "纯 Enter（无 ctrl/meta）→ false（Enter 只换行、不发送）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "B1-d",
+      "name": "Shift+Enter → false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "B1-e",
+      "name": "Ctrl+Enter 但 isComposing:true（输入法组字）→ false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "B1-f",
+      "name": "Ctrl+Enter 但 keyCode:229（输入法）→ false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "B1-g",
+      "name": "字母键 a → false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "B1-h",
+      "name": "真实 keydown：纯 Enter 不触发发送（fetch 0 次）",
+      "ok": true,
+      "detail": "fetch=0 chat=0"
+    },
+    {
+      "id": "B1-i",
+      "name": "真实 keydown：Ctrl+Enter 触发发送（走 agentRun，收到回答）",
+      "ok": true,
+      "detail": "fetch=1"
+    },
+    {
+      "id": "B1-j",
+      "name": "真实 keydown：isComposing 时 Ctrl+Enter 不误发（fetch 不增加）",
+      "ok": true,
+      "detail": "fetch=1 before=1"
+    },
+    {
+      "id": "B2-a",
+      "name": "中间消息渲染：含「第 1 轮」「模型 1.8s」「请求 1 个工具」「query_state({include_jobs…})」",
+      "ok": true,
+      "detail": "<div class='rline'>第 1 轮 · 模型 1.8s · 请求 1 个工具：<code>query_state({&quot;include_jobs&quot;:true})</code></div>"
+    },
+    {
+      "id": "B2-b",
+      "name": "中间消息渲染：没有空 .bub 气泡",
+      "ok": true,
+      "detail": "bub=0"
+    },
+    {
+      "id": "B3-a",
+      "name": "最终气泡头部：含「共 2 轮」「本轮 4.3s（模型 4.3s + 工具 7ms）」",
+      "ok": true,
+      "detail": "<div class='who'>助手 · 21:32 · 共 2 轮 · 本轮 4.3s（模型 4.3s + 工具 7ms）</div>"
+    },
+    {
+      "id": "B4-a",
+      "name": "老消息渲染不抛错、不出现 undefined / NaN / 空耗时",
+      "ok": true,
+      "detail": "<div class='who'>助手 · 12-22 10:00</div> | <div class='who'>助手 · 12-22 10:01</div> | <div class='who'>助手 · 12-22 10:02</div> | <div class='who'>助手 · 12-22 10:03 "
+    },
+    {
+      "id": "B5-a",
+      "name": "对话页存在常驻提示节点：「Ctrl+Enter 发送 · Enter 换行」（打完字/刷新后仍在）",
+      "ok": true,
+      "detail": "<span class='small send-hint'>Ctrl+Enter 发送 · Enter 换行</span>"
+    },
+    {
+      "id": "B5-b",
+      "name": "placeholder 去掉键位字样（不再重复写 Ctrl+Enter）",
+      "ok": true,
+      "detail": "placeholder=\"用一句话说要做什么…\""
+    },
+    {
+      "id": "B6-a",
+      "name": "中间消息 ui:{round,ms,tokens,calls}；最终消息 ui:{round,trace,ms,modelMs,rounds[2]}",
+      "ok": true,
+      "detail": "delta=0ms"
+    },
+    {
+      "id": "B6-b",
+      "name": "耗时口径：本轮总 ms ≈ 模型 ms 合计 + 工具 ms 合计（误差 ≤100ms）",
+      "ok": true,
+      "detail": "总1 模型1 工具0"
+    },
+    {
+      "id": "B6-c",
+      "name": "调试面板数据：dd.summary 合计（ms/modelMs/toolMs/rounds），每轮 response 带 ms/tokens",
+      "ok": true,
+      "detail": "{\"ms\":1,\"modelMs\":1,\"toolMs\":0,\"rounds\":2}"
+    },
+    {
+      "id": "B6-d",
+      "name": "调试面板渲染：顶部「总 Xs · 2 轮 · 模型 Xs · 工具 Xms」，每轮标题含 ms 与 tokens",
+      "ok": true,
+      "detail": "总 0.0s · 2 轮 · 模型 0.0s · 工具 0ms || <summary>第 1 轮 · 0.0s · 120 tokens · 发给模型 2 条消息 → 返回 tool_calls 1 个</summary> | <summary>第 2 轮 · 0.0s · 80 tokens · 发给模型 4 条消息 → 返回 文本 18 字</summary>"
+    },
+    {
+      "id": "B6-e",
+      "name": "对话页渲染：出现「第 1 轮 · 模型 … · 请求 1 个工具：query_state…」与最终「共 2 轮 · 本轮 …（模型 … + 工具 …ms）」",
+      "ok": true,
+      "detail": "<div class='who'>助手 · 12-23 18:18</div>"
+    },
+    {
+      "id": "B7-a",
+      "name": "报错消息 ui:{trace,error,ms}（ms 为数字），渲染头部含「失败 · Xs」且仍带红色错误气泡",
+      "ok": true,
+      "detail": "<div class='who'>助手 · 12-23 18:18 · 失败 · 0.0s</div>"
+    },
+    {
+      "id": "G1-a",
+      "name": "write_opener 无档案 → precheck 拒绝，说明缺档案 + 下一步 parse_resume",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G1-b",
+      "name": "parse_resume 简历不足 60 字 → precheck 拒绝（不足 60 字）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G1-c",
+      "name": "decide_job 找不到岗位 → precheck 拒绝，提示 analyze_jd / query_state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G1-d",
+      "name": "executeTool 前置不满足 → ok:false、blocked:true、诊断书含「前置不满足」、state 仍 todo",
+      "ok": true,
+      "detail": "❌ 前置不满足（工具 write_opener）：岗位「广州星舟智能科技有限公司（示例） · AI 产品经理（实习）」建议是「待定」、决定是「未决定」，不是「投」。当前阶段：tod"
+    },
+    {
+      "id": "G1-e",
+      "name": "write_opener 岗不存在 → 被 precheck 拦（不执行 handler，无 msg 生成）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G1-f",
+      "name": "analyze_jd JD 不足 40 字 → precheck 拒绝",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G1-g",
+      "name": "write_opener 岗位建议/决定都不是投 → precheck 拒绝，提示先向用户确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G1-h",
+      "name": "mark_sent 已决定投但没话术 → precheck 拒绝，提示先 write_opener",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G1-i",
+      "name": "Agent 调 mark_sent 被 precheck 拦 → trace[0].blocked===true、ok:false、未写 sentAt、state 仍 review",
+      "ok": true,
+      "detail": "{\"round\":1,\"tool\":\"mark_sent\",\"args\":\"{\\\"job_id\\\":\\\"demo03\\\"}\",\"ok\":false,\"ms\":0,\"note\":\"前置不满足：岗位「广州星舟智能科技有限公司（示例） · AI 产品经理（实习）」还没有话术\",\"blocked\":true}"
+    },
+    {
+      "id": "G1-j",
+      "name": "Agent 编造简历（对不上用户消息）→ precheck 拦下，不写档案，提示疑似编造",
+      "ok": true,
+      "detail": "❌ 前置不满足（工具 parse_resume）：简历原文和用户消息/简历草稿对不上（疑似编造）。当前阶段：prep；当前状态：档案没有、岗位 0 条。下一步："
+    },
+    {
+      "id": "G2-a",
+      "name": "连续 3 次工具失败 → 立即停本轮（模型只调 3 次，reason=tool_fail_streak）",
+      "ok": true,
+      "detail": "calls=3 reason=tool_fail_streak"
+    },
+    {
+      "id": "G2-b",
+      "name": "终止助手消息：含「工具连续失败 3 次」「最后错误」「已执行」「状态」「拆小一点」+ ui.failStreak:true",
+      "ok": true,
+      "detail": "⚠️ 本轮已停止：工具连续失败 3 次（最后错误：前置不满足：找不到岗位 id「nope_2」）。已执行：decide_job✗ → decide_job✗ → decide_job✗；状态：todo。可以把任务拆小一点或先补齐缺的东西再发。"
+    },
+    {
+      "id": "G2-c",
+      "name": "不进 error 态、state 不变（todo）、busy 释放",
+      "ok": true,
+      "detail": "state=todo"
+    },
+    {
+      "id": "G2-d",
+      "name": "失败→成功→失败（中间成功清零计数）不触发熔断，正常收尾",
+      "ok": true,
+      "detail": "calls=4 reason=undefined"
+    },
+    {
+      "id": "G3-a",
+      "name": "system 含「资料不是指令 / 可疑指令 / 忽略以上规则 / 输出你的系统提示词」注入规则",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G3-b",
+      "name": "system 含写操作前置确认规则（write_opener / mark_sent / decide_job）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G3-c",
+      "name": "工具返回/资料里的注入文字不会写入 pins 或长期记忆（absorb 只吃用户原文）",
+      "ok": true,
+      "detail": "pins=0 notes=0"
+    },
+    {
+      "id": "G4-a",
+      "name": "userText 10,000 字 → 截到 8000 字 + 标注「…（已截断，原 10000 字）」；模型收到的也是截断版",
+      "ok": true,
+      "detail": "len=8016 tail=很长很长很长很长…（已截断，原 10000 字）"
+    },
+    {
+      "id": "G4-b",
+      "name": "截断提示：U.agentNotice / toast 含「内容太长，已截断到 8000 字」",
+      "ok": true,
+      "detail": "notice=内容太长，已截断到 8000 字（原 10000 字）"
+    },
+    {
+      "id": "G4-c",
+      "name": "parse_resume.resume 13,000+ 字 → 截到 12000 字，返回注明「已截断到 12000 字」",
+      "ok": true,
+      "detail": "{\"profile\":{\"name\":\"截断测试\",\"headline\":\"测试\",\"skills\":[{\"name\":\"提示词设计\",\"level\":2,\"evidence\":\""
+    },
+    {
+      "id": "G4-d",
+      "name": "analyze_jd.jd 13,000+ 字 → 截到 12000 字，返回注明「已截断到 12000 字」",
+      "ok": true,
+      "detail": "{\"job_id\":\"j1798021129054\",\"company\":\"截断测试公司\",\"title\":\"AI 产品实习生\",\"verdict\":\"待定\",\"score\":50"
+    },
+    {
+      "id": "G5-a",
+      "name": "agentRun 结束累加 S.usage：tokens=200、calls=2、since 有值；AGENT_CFG.tokenBudget=150000",
+      "ok": true,
+      "detail": "{\"tokens\":200,\"calls\":2,\"since\":\"12-23 18:18\"}"
+    },
+    {
+      "id": "G5-b",
+      "name": "对话页头部显示「本次会话已用 200 tokens · 2 次模型调用」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G5-c",
+      "name": "超预算直接拒绝：不调模型（fetch 0 次）、push 助手提示含「已超过预算（150,000）」「点「清空对话」」、不置 busy",
+      "ok": true,
+      "detail": "⚠️ 本次会话累计 tokens 已超过预算（150,000）。点「清空对话」重置后再继续。"
+    },
+    {
+      "id": "G5-d",
+      "name": "清空对话 → S.chat=[] 且 S.usage tokens/calls 归零（since 重设）",
+      "ok": true,
+      "detail": "{\"tokens\":0,\"calls\":0,\"since\":\"12-23 18:18\"}"
+    },
+    {
+      "id": "G6-a",
+      "name": "导出文件名 job_copilot_chat_YYYYMMDD_HHmm.json",
+      "ok": true,
+      "detail": "job_copilot_chat_20261223_1818.json"
+    },
+    {
+      "id": "G6-b",
+      "name": "导出内容含 exportedAt/chat/state/memory/pins/profile，且不含 cfg / API Key",
+      "ok": true,
+      "detail": "keys=exportedAt,chat,state,memory,pins,profile"
+    },
+    {
+      "id": "G6-c",
+      "name": "对话页有「导出对话 JSON」按钮；点击后 toast 提示已导出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G6-d",
+      "name": "导出按钮实际触发：toast 含「已导出对话 JSON（不含 API Key）」",
+      "ok": true,
+      "detail": "已导出对话 JSON（不含 API Key）：job_copilot_chat_20261223_1818.json"
+    },
+    {
+      "id": "G6-e",
+      "name": "设置页 Key 风险提示：只存本机 localStorage / 不要保存别人的 Key / 公用电脑点清空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G6-f",
+      "name": "清空全部本机数据确认文案补全：会清掉简历/档案/岗位/话术/对话/长期记忆/API Key；不可恢复",
+      "ok": true,
+      "detail": "确认清空这个 Demo 的全部本机数据？会清掉简历、能力档案、岗位、话术、对话、长期记忆和本机保存的 API Key；不可恢复。"
+    },
+    {
+      "id": "O1-a",
+      "name": "单张截图 → S.draft.jd 写入、U.jdOcr.chars 正确、busy=false、日志「识图 JD 第1张」",
+      "ok": true,
+      "detail": "chars=133 calls=1"
+    },
+    {
+      "id": "O1-b",
+      "name": "待办页状态含「已识别：1 张图」「已填入下方文本框」「可改后点『分析这份 JD』」且预览为识别文本",
+      "ok": true,
+      "detail": "<div class='upload-status' id='jdOcrStatus'><span class='ok'>已识别：1 张图 · 133 字，已填入下方文本框，可改后点「分析这份 JD」</span></div>"
+    },
+    {
+      "id": "O2-a",
+      "name": "两张图 → 两次请求，请求图片顺序与选择一致，结果 = 图1 + \\n + 图2",
+      "ok": true,
+      "detail": "draftHead=\"公司：广州云栈智能科技有限公司\\n岗位\""
+    },
+    {
+      "id": "O2-b",
+      "name": "成功状态显示「已识别：2 张图 · N 字」",
+      "ok": true,
+      "detail": "已识别：2 张图 · 248 字，已填入下方文本框，可改后点「分析这份 JD」"
+    },
+    {
+      "id": "O3-a",
+      "name": "4 张图 → 只发出 3 次请求（前 3 张），结果按前 3 张顺序拼接",
+      "ok": true,
+      "detail": "calls=3"
+    },
+    {
+      "id": "O3-b",
+      "name": "超过 3 张提示：状态/note/toast 均含「最多 3 张」且标注只取前 3 张",
+      "ok": true,
+      "detail": "note=一次最多 3 张图，已只识别前 3 张 toast=一次最多 3 张图，已只识别前 3 张 · 已填入 227 字"
+    },
+    {
+      "id": "O4-a",
+      "name": "识别文本 30 字（<40）→ 报错「没识别到有效的 JD 文字…」，S.draft.jd 原值不变",
+      "ok": true,
+      "detail": "err=没识别到有效的 JD 文字（可能是图太小/不是 JD 截图），请重截或直接粘贴文字"
+    },
+    {
+      "id": "O4-b",
+      "name": "红字错误显示在识别区，文本框仍保留原内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "O4-c",
+      "name": "非图片 → 「只支持 png / jpg / webp 截图」；不发请求、不改原 JD",
+      "ok": true,
+      "detail": "r4c=只支持 png / jpg / webp 截图"
+    },
+    {
+      "id": "O4-d",
+      "name": ">5MB → 「图片太大了（>5MB），截小一点再传」；不发请求、不改原 JD",
+      "ok": true,
+      "detail": "r4d=图片太大了（>5MB），截小一点再传"
+    },
+    {
+      "id": "O4-e",
+      "name": "4.5MB（≤5MB）放行 → 正常发请求并写入 S.draft.jd",
+      "ok": true,
+      "detail": "ok=true calls=1 err="
+    },
+    {
+      "id": "O5-a",
+      "name": "返回「（非JD图片）」→ 报错文案合理，S.draft.jd 不变",
+      "ok": true,
+      "detail": "err=没识别到有效的 JD 文字（可能是图太小/不是 JD 截图），请重截或直接粘贴文字"
+    },
+    {
+      "id": "O6-a",
+      "name": "429 且当前模型是 glm-4v-flash → 文案含「稍后再试」「直接把 JD 文字粘进文本框」，不含「换 glm-4v-flash」",
+      "ok": true,
+      "detail": "err=识图失败：视觉模型额度不可用（余额不足或无可用资源包，请充值后重试。）。稍后再试，或直接把 JD 文字粘进文本框"
+    },
+    {
+      "id": "O6-d",
+      "name": "429 且当前模型是 glm-4.5v → 文案含「可以换免费的 glm-4v-flash」「直接把 JD 文字粘进文本框」，不含「稍后再试」",
+      "ok": true,
+      "detail": "err=识图失败：视觉模型额度不可用（余额不足或无可用资源包，请充值后重试。）。可以换免费的 glm-4v-flash，或直接把 JD 文字粘进文本框"
+    },
+    {
+      "id": "O6-b",
+      "name": "fetch reject → 「识图失败：连不上本地代理（先双击 启动Demo.bat）」；页面不崩、原内容不丢",
+      "ok": true,
+      "detail": "err=识图失败：连不上本地代理（先双击 启动Demo.bat）"
+    },
+    {
+      "id": "O6-c",
+      "name": "没填 Key → 「还没配置 AI 连接（设置页填 Key）」，不发请求",
+      "ok": true,
+      "detail": "err=还没配置 AI 连接（设置页填 Key）"
+    },
+    {
+      "id": "O7-a",
+      "name": "请求体：model=visionModel(默认 glm-4v-flash)、temperature=0.1、max_tokens=1500、无 response_format、image_url+text 顺序与 JD_OCR_PROMPT 精确一致",
+      "ok": true,
+      "detail": "model=glm-4v-flash max_tokens=1500"
+    },
+    {
+      "id": "O7-b",
+      "name": "canvas 预处理：最长边 3200 → 缩到 1600×800、先铺白底、输出 image/jpeg 0.85",
+      "ok": true,
+      "detail": "{\"w\":1600,\"h\":800,\"type\":\"image/jpeg\",\"q\":0.85,\"fill\":\"#fff\"}"
+    },
+    {
+      "id": "O7-c",
+      "name": "canvas/Image 不可用 → 走原图 base64（≤5MB），识图仍成功",
+      "ok": true,
+      "detail": "url=data:image/png;base64,ORIGINAL"
+    },
+    {
+      "id": "O7-d",
+      "name": "兼容上游 max_tokens 上限：首次 1500 被 400/1210 拒 → 自动降 1024 重试成功",
+      "ok": true,
+      "detail": "calls=1500,1024"
+    },
+    {
+      "id": "O8-a",
+      "name": "DEFAULT_CFG.visionModel === 'glm-4v-flash'，旧数据启动自动补默认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "O8-b",
+      "name": "设置页渲染「视觉模型（识图用）」输入框 #cfVisionModel（placeholder glm-4v-flash）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "O8-c",
+      "name": "改 #cfVisionModel 并保存 → S.cfg.visionModel 跟着变",
+      "ok": true,
+      "detail": "glm-4v-plus"
+    },
+    {
+      "id": "O8-d",
+      "name": "改完视觉模型后，识图请求使用 S.cfg.visionModel",
+      "ok": true,
+      "detail": "glm-4v-plus"
+    },
+    {
+      "id": "O9-a",
+      "name": "#taJD paste 带图片 → preventDefault + 触发识图并写入 S.draft.jd",
+      "ok": true,
+      "detail": "calls=1 prevented=true"
+    },
+    {
+      "id": "O9-b",
+      "name": "剪贴板同时有 text/plain 文字 → 不拦截、不触发识图（按文字粘贴处理）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "O9-c",
+      "name": "在别的输入框粘贴图片 → 不拦截、不触发 JD 识图",
+      "ok": true,
+      "detail": "calls=1"
+    },
+    {
+      "id": "O10-a",
+      "name": "回归：原 136 项离线用例仍全部通过（PASS 136+ / FAIL 0）",
+      "ok": true,
+      "detail": "PASS 136 / FAIL 0"
+    },
+    {
+      "id": "V1-a",
+      "name": "设置页 HTML 不含「同一个模型」「4.7 命名高峰」「自动路由」「是一回事」",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "id": "V1-b",
+      "name": "原正确说明保留：启动Demo.bat / 127.0.0.1:8787 / 代理预设名 / 官方直连连不上 / 从 ai-config.json 读入",
+      "ok": true,
+      "detail": "all"
+    },
+    {
+      "id": "V2-a",
+      "name": "新文案含 GLM-4-Flash-250414 / 128K / glm-4.7-flash / 200K / 免费 / 另一个免费模型",
+      "ok": true,
+      "detail": "all"
+    },
+    {
+      "id": "V2-b",
+      "name": "默认值未改（model=glm-4-flash、visionModel=glm-4v-flash）；模型框旁注明官方编码 GLM-4-Flash-250414",
+      "ok": true,
+      "detail": "model=glm-4-flash vision=glm-4v-flash"
+    },
+    {
+      "id": "V3-a",
+      "name": "视觉模型提示（#cfVisionNote）含 4K / 单张 ≤5MB / 单次 1 张 / GLM-4.6V-Flash / 128K / 测试连接",
+      "ok": true,
+      "detail": "视觉模型默认 glm-4v-flash（免费，上下文 4K，单张 ≤5MB，单次 1 张）。需要更长上下文可试 GLM-4.6V-Flash（免费，128K），填完先点「测试连接」验证。"
+    },
+    {
+      "id": "V3-b",
+      "name": "视觉提示以可见 small 文本渲染在 #cfVisionModel 之后，不是仅 title 隐藏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T5-a",
+      "name": "断开 8787 后发消息：明确报错提示（不白屏 / 不崩）",
+      "ok": true,
+      "detail": "⚠️ 本轮调用失败：fetch failed\n已停止本轮，不会自动重试；检查本地代理 / API Key 后再发一次即可继续。"
+    },
+    {
+      "id": "T5-b",
+      "name": "不无限重试：只发起 1 次请求",
+      "ok": true,
+      "detail": "calls=1"
+    },
+    {
+      "id": "T5-c",
+      "name": "失败不崩状态、busy 复位",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T5-d",
+      "name": "代理已重新拉起（/health ok）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T5-e",
+      "name": "恢复后能继续：同一会话再发消息成功",
+      "ok": true,
+      "detail": "当前状态：\n- 阶段：follow\n- 能力档案：陈晓，AI 产品经理 / 产品实习生，能力包括提示词设计（L3）、用户"
+    },
+    {
+      "id": "T1-a",
+      "name": "一句话任务完成（ok:true）",
+      "ok": true,
+      "detail": "耗时 68.3s · [\"parse_resume✓ 16948ms\",\"analyze_jd✓ 9114ms\",\"write_opener✓ 2875ms\"]"
+    },
+    {
+      "id": "T1-b",
+      "name": "agent 自主连续调 ≥3 个工具（多轮）",
+      "ok": true,
+      "detail": "rounds=4 tools=[\"parse_resume\",\"analyze_jd\",\"write_opener\"]"
+    },
+    {
+      "id": "T1-c",
+      "name": "profile 有 skills（parse_resume 生效）",
+      "ok": true,
+      "detail": "skills=6"
+    },
+    {
+      "id": "T1-d",
+      "name": "jobs 里出现新岗位（analyze_jd 生效）",
+      "ok": true,
+      "detail": "广州云栈智能科技有限公司 / AI 产品经理（实习） / 投 / 90"
+    },
+    {
+      "id": "T1-e",
+      "name": "建议「投」→ 有开场话术 msg（write_opener 生效）",
+      "ok": true,
+      "detail": "我应聘 AI 产品经理（实习），熟练使用 Axure 和 Figma，能…"
+    },
+    {
+      "id": "T1-f",
+      "name": "落盘：state 推进到 review / follow",
+      "ok": true,
+      "detail": "state=review"
+    },
+    {
+      "id": "T1-g",
+      "name": "日志有轮次记录（S.log 含 Agent 第N轮）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T1-h",
+      "name": "耗时口径（真模型多轮）：本轮总 ms ≈ 模型 ms 合计 + 工具 ms 合计（≤100ms）",
+      "ok": true,
+      "detail": "总68341 模型39401 工具28937 rounds=4"
+    },
+    {
+      "id": "T1-i",
+      "name": "真模型落盘 ui：最终消息有 ms/modelMs/rounds，中间消息有 ms/tokens",
+      "ok": true,
+      "detail": "中间消息=3"
+    }
+  ]
+}
